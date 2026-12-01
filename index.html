@@ -360,12 +360,17 @@
 </article>
 </div>
 
-<div id="routesTab" hidden><article class="card"><div class="toolbar"><div><h2>活動路線管理</h2><p class="small">管理可重複使用的路線與場次模板。此階段尚未連接活動場次。</p></div><button class="btn" id="newRouteBtn" type="button">＋ 新增路線</button></div><div id="routesMessage" class="message"></div><div class="field"><label for="routeSearch">搜尋路線</label><input id="routeSearch" type="search" placeholder="名稱、地區、主題"></div><div id="routesList" class="events-grid"></div><section id="routeFormWrap" hidden style="margin-top:24px"><hr style="border:0;border-top:1px solid var(--line)"><div class="toolbar"><h2 id="routeFormTitle">新增路線</h2><button id="cancelRouteBtn" class="btn secondary" type="button">取消</button></div><form id="routeForm"><h3>公開介紹</h3><div class="form-grid"><div class="field "><label for="route_title">路線名稱</label><input type="text" id="route_title" required maxlength="200"></div><div class="field"><label for="route_event_type">活動分類</label><select id="route_event_type"><option value="family_day">日間親子活動</option><option value="night">夜間觀察活動</option><option value="special">社群特別活動</option></select></div><div class="field "><label for="route_region">縣市／行政區</label><input type="text" id="route_region"></div><div class="field "><label for="route_location">活動地點</label><input type="text" id="route_location"></div><div class="field "><label for="route_min_age">最低建議年齡</label><input type="number" id="route_min_age" min="0" step="1"></div><div class="field "><label for="route_max_age">最高建議年齡</label><input type="number" id="route_max_age" min="0" step="1"></div><div class="field "><label for="route_age_note">年齡補充</label><input type="text" id="route_age_note"></div><div class="field full"><label for="route_transport_info">交通資訊</label><textarea id="route_transport_info"></textarea></div><div class="field "><label for="route_duration_minutes">活動長度（分鐘）</label><input type="number" id="route_duration_minutes" min="0" step="1"></div><div class="field"><label for="route_difficulty">體能難度</label><select id="route_difficulty"><option value="">未設定</option><option value="low">低</option><option value="medium">中</option><option value="high">高</option></select></div><div class="field full"><label>交通方式</label><div class="route-checks"><label><input type="checkbox" name="routeTransport" value="mrt"> 捷運</label><label><input type="checkbox" name="routeTransport" value="bus"> 公車</label><label><input type="checkbox" name="routeTransport" value="train"> 火車</label><label><input type="checkbox" name="routeTransport" value="car"> 自行開車</label><label><input type="checkbox" name="routeTransport" value="walk"> 步行</label><label><input type="checkbox" name="routeTransport" value="other"> 其他</label></div></div><div class="field full"><label>適合月份</label><div class="route-checks"><label><input type="checkbox" name="routeMonth" value="1"> 1 月</label><label><input type="checkbox" name="routeMonth" value="2"> 2 月</label><label><input type="checkbox" name="routeMonth" value="3"> 3 月</label><label><input type="checkbox" name="routeMonth" value="4"> 4 月</label><label><input type="checkbox" name="routeMonth" value="5"> 5 月</label><label><input type="checkbox" name="routeMonth" value="6"> 6 月</label><label><input type="checkbox" name="routeMonth" value="7"> 7 月</label><label><input type="checkbox" name="routeMonth" value="8"> 8 月</label><label><input type="checkbox" name="routeMonth" value="9"> 9 月</label><label><input type="checkbox" name="routeMonth" value="10"> 10 月</label><label><input type="checkbox" name="routeMonth" value="11"> 11 月</label><label><input type="checkbox" name="routeMonth" value="12"> 12 月</label></div><button class="text-btn" id="allRouteMonths" type="button">選取全年</button></div><div class="field "><label for="route_ecology_tags">生態主題（逗號分隔）</label><input type="text" id="route_ecology_tags"></div><div class="field full"><label for="route_short_description">卡片簡介</label><textarea id="route_short_description"></textarea></div><div class="field full"><label for="route_description">完整介紹</label><textarea id="route_description"></textarea></div><div class="field full"><label for="routeImage">封面照片（JPEG／PNG／WebP）</label><input id="routeImage" type="file" accept="image/jpeg,image/png,image/webp"><img id="routeImagePreview" hidden alt="封面預覽" style="width:min(100%,360px);aspect-ratio:16/10;object-fit:cover;border-radius:12px"><span class="small">儲存時自動縮圖及壓縮，照片網址可公開存取。</span><button class="text-btn" id="removeRouteImage" type="button">移除封面</button></div></div><h3>場次預設模板</h3><p class="small">模板可能被公開讀取，請勿填入私人資料。</p><div class="form-grid"><div class="field "><label for="route_default_event_title">預設場次名稱</label><input type="text" id="route_default_event_title"></div><div class="field "><label for="route_default_start_time">預設開始時間</label><input type="time" id="route_default_start_time"></div><div class="field "><label for="route_default_end_time">預設結束時間</label><input type="time" id="route_default_end_time"></div><div class="field "><label for="route_default_capacity">預設名額</label><input type="number" id="route_default_capacity" min="0" step="1"></div><div class="field "><label for="route_default_price">預設費用</label><input type="number" id="route_default_price" min="0" step="1"></div><div class="field full"><label for="route_default_event_description">報名說明模板</label><textarea id="route_default_event_description"></textarea></div><div class="field "><label for="route_sort_order">顯示排序（小至大）</label><input type="number" id="route_sort_order"></div><div class="field"><label><input id="route_is_published" type="checkbox" style="width:auto"> 公開路線</label></div></div><button class="btn" id="saveRouteBtn" type="submit">儲存路線</button><div id="routeFormMessage" class="message"></div></form></section></article></div>
+<div id="routesTab" hidden><article class="card"><div class="toolbar"><div><h2>活動路線管理</h2><p class="small">管理可重複使用的路線與場次模板。可從路線建立新場次，或將既有活動關聯至路線。</p></div><button class="btn" id="newRouteBtn" type="button">＋ 新增路線</button></div><div id="routesMessage" class="message"></div><div class="field"><label for="routeSearch">搜尋路線</label><input id="routeSearch" type="search" placeholder="名稱、地區、主題"></div><div id="routesList" class="events-grid"></div><section id="routeFormWrap" hidden style="margin-top:24px"><hr style="border:0;border-top:1px solid var(--line)"><div class="toolbar"><h2 id="routeFormTitle">新增路線</h2><button id="cancelRouteBtn" class="btn secondary" type="button">取消</button></div><form id="routeForm"><h3>公開介紹</h3><div class="form-grid"><div class="field "><label for="route_title">路線名稱</label><input type="text" id="route_title" required maxlength="200"></div><div class="field"><label for="route_event_type">活動分類</label><select id="route_event_type"><option value="family_day">日間親子活動</option><option value="night">夜間觀察活動</option><option value="special">社群特別活動</option></select></div><div class="field "><label for="route_region">縣市／行政區</label><input type="text" id="route_region"></div><div class="field "><label for="route_location">活動地點</label><input type="text" id="route_location"></div><div class="field "><label for="route_min_age">最低建議年齡</label><input type="number" id="route_min_age" min="0" step="1"></div><div class="field "><label for="route_max_age">最高建議年齡</label><input type="number" id="route_max_age" min="0" step="1"></div><div class="field "><label for="route_age_note">年齡補充</label><input type="text" id="route_age_note"></div><div class="field full"><label for="route_transport_info">交通資訊</label><textarea id="route_transport_info"></textarea></div><div class="field "><label for="route_duration_minutes">活動長度（分鐘）</label><input type="number" id="route_duration_minutes" min="0" step="1"></div><div class="field"><label for="route_difficulty">體能難度</label><select id="route_difficulty"><option value="">未設定</option><option value="low">低</option><option value="medium">中</option><option value="high">高</option></select></div><div class="field full"><label>交通方式</label><div class="route-checks"><label><input type="checkbox" name="routeTransport" value="mrt"> 捷運</label><label><input type="checkbox" name="routeTransport" value="bus"> 公車</label><label><input type="checkbox" name="routeTransport" value="train"> 火車</label><label><input type="checkbox" name="routeTransport" value="car"> 自行開車</label><label><input type="checkbox" name="routeTransport" value="walk"> 步行</label><label><input type="checkbox" name="routeTransport" value="other"> 其他</label></div></div><div class="field full"><label>適合月份</label><div class="route-checks"><label><input type="checkbox" name="routeMonth" value="1"> 1 月</label><label><input type="checkbox" name="routeMonth" value="2"> 2 月</label><label><input type="checkbox" name="routeMonth" value="3"> 3 月</label><label><input type="checkbox" name="routeMonth" value="4"> 4 月</label><label><input type="checkbox" name="routeMonth" value="5"> 5 月</label><label><input type="checkbox" name="routeMonth" value="6"> 6 月</label><label><input type="checkbox" name="routeMonth" value="7"> 7 月</label><label><input type="checkbox" name="routeMonth" value="8"> 8 月</label><label><input type="checkbox" name="routeMonth" value="9"> 9 月</label><label><input type="checkbox" name="routeMonth" value="10"> 10 月</label><label><input type="checkbox" name="routeMonth" value="11"> 11 月</label><label><input type="checkbox" name="routeMonth" value="12"> 12 月</label></div><button class="text-btn" id="allRouteMonths" type="button">選取全年</button></div><div class="field "><label for="route_ecology_tags">生態主題（逗號分隔）</label><input type="text" id="route_ecology_tags"></div><div class="field full"><label for="route_short_description">卡片簡介</label><textarea id="route_short_description"></textarea></div><div class="field full"><label for="route_description">完整介紹</label><textarea id="route_description"></textarea></div><div class="field full"><label for="routeImage">封面照片（JPEG／PNG／WebP）</label><input id="routeImage" type="file" accept="image/jpeg,image/png,image/webp"><img id="routeImagePreview" hidden alt="封面預覽" style="width:min(100%,360px);aspect-ratio:16/10;object-fit:cover;border-radius:12px"><span class="small">儲存時自動縮圖及壓縮，照片網址可公開存取。</span><button class="text-btn" id="removeRouteImage" type="button">移除封面</button></div></div><h3>場次預設模板</h3><p class="small">模板可能被公開讀取，請勿填入私人資料。</p><div class="form-grid"><div class="field "><label for="route_default_event_title">預設場次名稱</label><input type="text" id="route_default_event_title"></div><div class="field "><label for="route_default_start_time">預設開始時間</label><input type="time" id="route_default_start_time"></div><div class="field "><label for="route_default_end_time">預設結束時間</label><input type="time" id="route_default_end_time"></div><div class="field "><label for="route_default_capacity">預設名額</label><input type="number" id="route_default_capacity" min="0" step="1"></div><div class="field "><label for="route_default_price">預設費用</label><input type="number" id="route_default_price" min="0" step="1"></div><div class="field full"><label for="route_default_event_description">報名說明模板</label><textarea id="route_default_event_description"></textarea></div><div class="field "><label for="route_sort_order">顯示排序（小至大）</label><input type="number" id="route_sort_order"></div><div class="field"><label><input id="route_is_published" type="checkbox" style="width:auto"> 公開路線</label></div></div><button class="btn" id="saveRouteBtn" type="submit">儲存路線</button><div id="routeFormMessage" class="message"></div></form></section></article></div>
 <div id="eventFormWrap" hidden style="margin-top:18px">
 <article class="card">
 <div class="toolbar"><h2 id="eventFormTitle">新增活動</h2><button id="cancelEventBtn" class="btn secondary">取消</button></div>
 <form id="eventForm">
 <input id="eventId" type="hidden">
+<div class="notification-panel" style="margin-bottom:18px">
+  <div class="field"><label for="eventRouteId">關聯活動路線（選填）</label><select id="eventRouteId"><option value="">不關聯路線</option></select></div>
+  <button id="applyRouteTemplateBtn" class="btn secondary" type="button" disabled>套用路線預設資料</button>
+  <p id="eventRouteHint" class="small" style="margin:10px 0 0">選擇路線只建立關聯，不會自動覆蓋活動內容。</p>
+</div>
 <div class="form-grid">
 <div class="field full"><label for="title">活動名稱</label><input id="title" required maxlength="200"></div>
 <div class="field"><label for="eventDate">日期</label><input id="eventDate" type="date" required></div>
@@ -436,7 +441,8 @@ function getFilteredSortedEvents(){
         e.title,
         e.location,
         e.event_date,
-        eventTypeText(e.event_type)
+        eventTypeText(e.event_type),
+        routeCache.find(r=>String(r.id)===String(e.route_id))?.title
       ].map(normalizedSearchText).join(" ");
       if(!haystack.includes(query))return false;
     }
@@ -606,6 +612,7 @@ const DEFAULT_EVENT_DESCRIPTION=`參加者適齡:
 async function applySession(session){
   if(session?.user){
     $("loginSection").hidden=true;$("adminSection").hidden=false;$("logoutBtn").hidden=false;$("loginUser").textContent=session.user.email||"已登入";
+    await loadRoutes();
     await loadEvents();
   }else{
     $("loginSection").hidden=false;$("adminSection").hidden=true;$("logoutBtn").hidden=true;$("loginUser").textContent="";
@@ -636,7 +643,7 @@ document.querySelectorAll(".tab-btn").forEach(btn=>btn.onclick=async()=>{
 
 async function loadEvents(){
   const {data,error}=await client.from("events")
-    .select("id,title,event_date,start_time,end_time,location,description,capacity,price,status,event_type")
+    .select("id,title,event_date,start_time,end_time,location,description,capacity,price,status,event_type,route_id")
     .order("event_date",{ascending:false})
     .order("id",{ascending:false});
 
@@ -665,11 +672,12 @@ function eventCardHtml(e){
   const stats=eventStatsCache.get(Number(e.id));
   const registered=stats?.registered??0;
   const remaining=stats?.remaining??e.capacity;
+  const linkedRoute=routeCache.find(r=>String(r.id)===String(e.route_id));
 
   return `
     <article class="event-card">
       <div class="event-head">
-        <div><h3>#${e.id}｜${esc(e.title)}</h3><div class="small">${dateText(e.event_date)} ${timeText(e.start_time)}${e.end_time?`–${timeText(e.end_time)}`:""}｜${esc(e.location||"未填地點")}</div><span class="type-chip">${esc(eventTypeText(e.event_type))}</span></div>
+        <div><h3>#${e.id}｜${esc(e.title)}</h3><div class="small">${dateText(e.event_date)} ${timeText(e.start_time)}${e.end_time?`–${timeText(e.end_time)}`:""}｜${esc(e.location||"未填地點")}</div><span class="type-chip">${esc(eventTypeText(e.event_type))}</span>${e.route_id?`<div class="small">關聯路線：${esc(linkedRoute?.title||`#${e.route_id}`)}</div>`:""}</div>
         <span class="status ${e.status==="open"?"open":e.status==="archived"?"archived":"closed"}">${e.status==="open"?"開放報名":e.status==="archived"?"已封存":"關閉報名"}</span>
       </div>
       <div class="event-meta">
@@ -781,6 +789,7 @@ function openEventForm(e=null,mode="new"){
   $("eventFormWrap").hidden=false;
   $("eventFormTitle").textContent=isDuplicate?"複製活動":isEdit?"編輯活動":"新增活動";
   $("eventId").value=isEdit?(e?.id||""):"";
+  renderEventRouteOptions(e?.route_id);
 
   $("title").value=e?.title||"";
   // 複製活動時刻意清空日期，避免誤把舊日期直接建立成新活動。
@@ -802,12 +811,65 @@ function openEventForm(e=null,mode="new"){
   $("eventFormWrap").scrollIntoView({behavior:"smooth"});
 }
 
+function renderEventRouteOptions(selected=null){
+  const select=$("eventRouteId");
+  select.replaceChildren(new Option("不關聯路線", ""));
+  for(const r of routeCache){
+    select.add(new Option(`#${r.id}｜${r.title}${r.is_published?"":"（未公開）"}`,String(r.id)));
+  }
+  // If route retrieval failed, retain an existing association rather than silently clearing it.
+  if(selected!=null&&!routeCache.some(r=>String(r.id)===String(selected))){
+    select.add(new Option(`路線 #${selected}（資料暫未載入）`,String(selected)));
+  }
+  select.value=selected==null?"":String(selected);
+  updateEventRouteHint();
+}
+function selectedEventRoute(){
+  return routeCache.find(r=>String(r.id)===$("eventRouteId").value);
+}
+function updateEventRouteHint(){
+  const r=selectedEventRoute();
+  $("applyRouteTemplateBtn").disabled=!r;
+  $("eventRouteHint").textContent=r
+    ? `已選擇「${r.title}」${r.is_published?"":"（未公開）"}。儲存才會建立關聯；套用模板會覆蓋名稱、地點、分類、時間、名額、費用及活動說明。`
+    : "選擇路線只建立關聯，不會自動覆蓋活動內容。";
+}
+function applyEventRouteTemplate(r){
+  $("title").value=r.default_event_title||r.title||"";
+  $("location").value=r.location||"";
+  $("eventType").value=r.event_type;
+  $("startTime").value=timeText(r.default_start_time);
+  $("endTime").value=timeText(r.default_end_time);
+  $("capacity").value=r.default_capacity??0;
+  $("price").value=r.default_price??0;
+  $("description").value=r.default_event_description||DEFAULT_EVENT_DESCRIPTION;
+}
+$("eventRouteId").addEventListener("change",updateEventRouteHint);
+$("applyRouteTemplateBtn").onclick=()=>{
+  const r=selectedEventRoute();if(!r)return;
+  if(!confirm(`套用「${r.title}」的模板？將覆蓋目前表單的名稱、地點、分類、時間、名額、費用與說明；日期及報名狀態不變。`))return;
+  applyEventRouteTemplate(r);
+  msg($("eventFormMessage"),"已套用路線模板，請確認本場活動內容後再儲存。","success");
+};
+window.createEventFromRoute=id=>{
+  if(routeSaving)return;
+  const r=routeCache.find(x=>String(x.id)===String(id));if(!r)return;
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab==="events"));
+  $("eventsTab").hidden=false;$("registrationsTab").hidden=true;$("emailTab").hidden=true;$("routesTab").hidden=true;
+  openEventForm();
+  renderEventRouteOptions(r.id);
+  applyEventRouteTemplate(r);
+  $("status").value="closed";
+  $("eventFormTitle").textContent="從路線建立場次";
+  msg($("eventFormMessage"),"已帶入路線模板。請填寫新日期並確認報名狀態後儲存。","success");
+};
+
 window.editEvent=id=>{const e=eventsCache.find(x=>x.id===id);if(e)openEventForm(e,"edit")};
 window.duplicateEvent=id=>{const e=eventsCache.find(x=>x.id===id);if(e)openEventForm(e,"duplicate")};
 
 $("eventForm").addEventListener("submit",async e=>{
   e.preventDefault();clearMsg($("eventFormMessage"));$("saveEventBtn").disabled=true;$("saveEventBtn").textContent="儲存中…";
-  const payload={title:$("title").value.trim(),event_date:$("eventDate").value,start_time:$("startTime").value||null,end_time:$("endTime").value||null,location:$("location").value.trim()||null,description:$("description").value.trim()||null,capacity:Number($("capacity").value),price:Number($("price").value||0),status:$("status").value,event_type:$("eventType").value};
+  const payload={route_id:$("eventRouteId").value?Number($("eventRouteId").value):null,title:$("title").value.trim(),event_date:$("eventDate").value,start_time:$("startTime").value||null,end_time:$("endTime").value||null,location:$("location").value.trim()||null,description:$("description").value.trim()||null,capacity:Number($("capacity").value),price:Number($("price").value||0),status:$("status").value,event_type:$("eventType").value};
   const id=Number($("eventId").value);let result;
   if(id){result=await client.from("events").update(payload).eq("id",id)}else{result=await client.from("events").insert(payload)}
   $("saveEventBtn").disabled=false;$("saveEventBtn").textContent="儲存活動";
@@ -1459,12 +1521,12 @@ async function loadRoutes(){
   clearMsg($('routesMessage'));
   const {data,error}=await client.from('routes').select('*').order('sort_order').order('id');
   if(error){msg($('routesMessage'),error.message,'error');return;}
-  routeCache=data||[];renderRoutes();
+  routeCache=data||[];renderRoutes();renderEvents();
 }
 function renderRoutes(){
  const q=normalizedSearchText($('routeSearch').value);
  const rows=routeCache.filter(r=>normalizedSearchText([r.title,r.region,r.location,...(r.ecology_tags||[])].join(' ')).includes(q));
- $('routesList').innerHTML=rows.length?rows.map(r=>`<article class="event-card"><div class="event-head"><div style="display:flex;gap:14px;align-items:center">${r.cover_image_path?`<img class="route-thumb" loading="lazy" src="${esc(routeUrl(r.cover_image_path))}" alt="">`:''}<div><h3>#${r.id}｜${esc(r.title)}</h3><div class="small">${esc(eventTypeText(r.event_type))}｜${esc(r.region||'未填地區')}</div></div></div><span class="status ${r.is_published?'open':'archived'}">${r.is_published?'已公開':'未公開'}</span></div><div class="actions"><button class="btn secondary" type="button" onclick="editRoute(${Number(r.id)})">編輯路線</button></div></article>`).join(''):'<div class="empty">沒有符合條件的路線。</div>';
+ $('routesList').innerHTML=rows.length?rows.map(r=>`<article class="event-card"><div class="event-head"><div style="display:flex;gap:14px;align-items:center">${r.cover_image_path?`<img class="route-thumb" loading="lazy" src="${esc(routeUrl(r.cover_image_path))}" alt="">`:''}<div><h3>#${r.id}｜${esc(r.title)}</h3><div class="small">${esc(eventTypeText(r.event_type))}｜${esc(r.region||'未填地區')}</div></div></div><span class="status ${r.is_published?'open':'archived'}">${r.is_published?'已公開':'未公開'}</span></div><div class="actions"><button class="btn secondary" type="button" onclick="editRoute(${Number(r.id)})">編輯路線</button><button class="btn secondary" type="button" onclick="createEventFromRoute(${Number(r.id)})">建立新場次</button></div></article>`).join(''):'<div class="empty">沒有符合條件的路線。</div>';
 }
 function routePreview(url){if(routePreviewUrl){URL.revokeObjectURL(routePreviewUrl);routePreviewUrl=null;}const img=$('routeImagePreview');img.hidden=!url;if(url)img.src=url;else img.removeAttribute('src');}
 function openRoute(r=null){
