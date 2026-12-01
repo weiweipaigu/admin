@@ -111,7 +111,8 @@
       .event-meta{grid-template-columns:1fr 1fr}
       .actions,.registration-actions{grid-template-columns:1fr}
     }
-  </style>
+  .route-checks{display:flex;flex-wrap:wrap;gap:8px 16px}.route-checks label{font-weight:400}.route-checks input{width:auto}.route-thumb{width:112px;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
+</style>
 </head>
 <body>
 <nav class="nav"><div class="wrap nav-inner"><div class="brand">瑋瑋老師的撒野記事錄｜管理後台</div><div class="nav-actions"><span id="loginUser" class="small"></span><button id="logoutBtn" class="btn secondary" hidden>登出</button></div></div></nav>
@@ -133,6 +134,7 @@
 <button class="tab-btn active" data-tab="events">活動管理</button>
 <button class="tab-btn" data-tab="registrations">報名資料</button>
 <button class="tab-btn" data-tab="email">確認信設定</button>
+<button class="tab-btn" data-tab="routes">活動路線管理</button>
 </div>
 
 <div id="eventsTab">
@@ -358,6 +360,7 @@
 </article>
 </div>
 
+<div id="routesTab" hidden><article class="card"><div class="toolbar"><div><h2>活動路線管理</h2><p class="small">管理可重複使用的路線與場次模板。此階段尚未連接活動場次。</p></div><button class="btn" id="newRouteBtn" type="button">＋ 新增路線</button></div><div id="routesMessage" class="message"></div><div class="field"><label for="routeSearch">搜尋路線</label><input id="routeSearch" type="search" placeholder="名稱、地區、主題"></div><div id="routesList" class="events-grid"></div><section id="routeFormWrap" hidden style="margin-top:24px"><hr style="border:0;border-top:1px solid var(--line)"><div class="toolbar"><h2 id="routeFormTitle">新增路線</h2><button id="cancelRouteBtn" class="btn secondary" type="button">取消</button></div><form id="routeForm"><h3>公開介紹</h3><div class="form-grid"><div class="field "><label for="route_title">路線名稱</label><input type="text" id="route_title" required maxlength="200"></div><div class="field"><label for="route_event_type">活動分類</label><select id="route_event_type"><option value="family_day">日間親子活動</option><option value="night">夜間觀察活動</option><option value="special">社群特別活動</option></select></div><div class="field "><label for="route_region">縣市／行政區</label><input type="text" id="route_region"></div><div class="field "><label for="route_location">活動地點</label><input type="text" id="route_location"></div><div class="field "><label for="route_min_age">最低建議年齡</label><input type="number" id="route_min_age" min="0" step="1"></div><div class="field "><label for="route_max_age">最高建議年齡</label><input type="number" id="route_max_age" min="0" step="1"></div><div class="field "><label for="route_age_note">年齡補充</label><input type="text" id="route_age_note"></div><div class="field full"><label for="route_transport_info">交通資訊</label><textarea id="route_transport_info"></textarea></div><div class="field "><label for="route_duration_minutes">活動長度（分鐘）</label><input type="number" id="route_duration_minutes" min="0" step="1"></div><div class="field"><label for="route_difficulty">體能難度</label><select id="route_difficulty"><option value="">未設定</option><option value="low">低</option><option value="medium">中</option><option value="high">高</option></select></div><div class="field full"><label>交通方式</label><div class="route-checks"><label><input type="checkbox" name="routeTransport" value="mrt"> 捷運</label><label><input type="checkbox" name="routeTransport" value="bus"> 公車</label><label><input type="checkbox" name="routeTransport" value="train"> 火車</label><label><input type="checkbox" name="routeTransport" value="car"> 自行開車</label><label><input type="checkbox" name="routeTransport" value="walk"> 步行</label><label><input type="checkbox" name="routeTransport" value="other"> 其他</label></div></div><div class="field full"><label>適合月份</label><div class="route-checks"><label><input type="checkbox" name="routeMonth" value="1"> 1 月</label><label><input type="checkbox" name="routeMonth" value="2"> 2 月</label><label><input type="checkbox" name="routeMonth" value="3"> 3 月</label><label><input type="checkbox" name="routeMonth" value="4"> 4 月</label><label><input type="checkbox" name="routeMonth" value="5"> 5 月</label><label><input type="checkbox" name="routeMonth" value="6"> 6 月</label><label><input type="checkbox" name="routeMonth" value="7"> 7 月</label><label><input type="checkbox" name="routeMonth" value="8"> 8 月</label><label><input type="checkbox" name="routeMonth" value="9"> 9 月</label><label><input type="checkbox" name="routeMonth" value="10"> 10 月</label><label><input type="checkbox" name="routeMonth" value="11"> 11 月</label><label><input type="checkbox" name="routeMonth" value="12"> 12 月</label></div><button class="text-btn" id="allRouteMonths" type="button">選取全年</button></div><div class="field "><label for="route_ecology_tags">生態主題（逗號分隔）</label><input type="text" id="route_ecology_tags"></div><div class="field full"><label for="route_short_description">卡片簡介</label><textarea id="route_short_description"></textarea></div><div class="field full"><label for="route_description">完整介紹</label><textarea id="route_description"></textarea></div><div class="field full"><label for="routeImage">封面照片（JPEG／PNG／WebP）</label><input id="routeImage" type="file" accept="image/jpeg,image/png,image/webp"><img id="routeImagePreview" hidden alt="封面預覽" style="width:min(100%,360px);aspect-ratio:16/10;object-fit:cover;border-radius:12px"><span class="small">儲存時自動縮圖及壓縮，照片網址可公開存取。</span><button class="text-btn" id="removeRouteImage" type="button">移除封面</button></div></div><h3>場次預設模板</h3><p class="small">模板可能被公開讀取，請勿填入私人資料。</p><div class="form-grid"><div class="field "><label for="route_default_event_title">預設場次名稱</label><input type="text" id="route_default_event_title"></div><div class="field "><label for="route_default_start_time">預設開始時間</label><input type="time" id="route_default_start_time"></div><div class="field "><label for="route_default_end_time">預設結束時間</label><input type="time" id="route_default_end_time"></div><div class="field "><label for="route_default_capacity">預設名額</label><input type="number" id="route_default_capacity" min="0" step="1"></div><div class="field "><label for="route_default_price">預設費用</label><input type="number" id="route_default_price" min="0" step="1"></div><div class="field full"><label for="route_default_event_description">報名說明模板</label><textarea id="route_default_event_description"></textarea></div><div class="field "><label for="route_sort_order">顯示排序（小至大）</label><input type="number" id="route_sort_order"></div><div class="field"><label><input id="route_is_published" type="checkbox" style="width:auto"> 公開路線</label></div></div><button class="btn" id="saveRouteBtn" type="submit">儲存路線</button><div id="routeFormMessage" class="message"></div></form></section></article></div>
 <div id="eventFormWrap" hidden style="margin-top:18px">
 <article class="card">
 <div class="toolbar"><h2 id="eventFormTitle">新增活動</h2><button id="cancelEventBtn" class="btn secondary">取消</button></div>
@@ -617,7 +620,7 @@ $("loginForm").addEventListener("submit",async e=>{
   await applySession(data.session);
 });
 
-$("logoutBtn").onclick=async()=>{await client.auth.signOut();await applySession(null)};
+$("logoutBtn").onclick=async()=>{if(routeSaving)return;await client.auth.signOut();routeCache=[];routeEditing=null;routeImagePath=null;$("routeForm").reset();$("routeFormWrap").hidden=true;$("routesList").innerHTML="";routePreview("");await applySession(null)};
 
 document.querySelectorAll(".tab-btn").forEach(btn=>btn.onclick=async()=>{
   document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
@@ -625,6 +628,8 @@ document.querySelectorAll(".tab-btn").forEach(btn=>btn.onclick=async()=>{
   $("eventsTab").hidden=tab!=="events";
   $("registrationsTab").hidden=tab!=="registrations";
   $("emailTab").hidden=tab!=="email";
+  $("routesTab").hidden=tab!=="routes";
+  if(tab==="routes") await loadRoutes();
   $("eventFormWrap").hidden=true;
   if(tab==="email") await loadEmailSettings();
 });
@@ -840,7 +845,7 @@ window.deleteEvent=async id=>{
 
 window.openRegistrations=async id=>{
   document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab==="registrations"));
-  $("eventsTab").hidden=true;$("registrationsTab").hidden=false;$("emailTab").hidden=true;$("eventFormWrap").hidden=true;$("eventNotificationWrap").hidden=true;$("eventSelect").value=id;await loadRegistrations(id);
+  $("eventsTab").hidden=true;$("registrationsTab").hidden=false;$("emailTab").hidden=true;$("routesTab").hidden=true;$("eventFormWrap").hidden=true;$("eventNotificationWrap").hidden=true;$("eventSelect").value=id;await loadRegistrations(id);
 };
 
 $("eventSelect").addEventListener("change",async()=>{
@@ -1441,6 +1446,72 @@ $("exportBtn").onclick=()=>{
   const csv="\uFEFF"+rows.map(row=>row.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
   const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
   a.href=url;a.download=`event_${currentEvent.id}_registrations.csv`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+};
+
+
+let routeCache=[], routeEditing=null, routeImagePath=null, routePreviewUrl=null, routeSaving=false;
+const routeTextFields=['title','region','location','age_note','transport_info','short_description','description','default_event_title','default_event_description'];
+const routeNumberFields=['min_age','max_age','duration_minutes','default_capacity','default_price','sort_order'];
+const routeTimeFields=['default_start_time','default_end_time'];
+const routeStorage=client.storage.from('route-images');
+function routeUrl(path){return path?routeStorage.getPublicUrl(path).data.publicUrl:'';}
+async function loadRoutes(){
+  clearMsg($('routesMessage'));
+  const {data,error}=await client.from('routes').select('*').order('sort_order').order('id');
+  if(error){msg($('routesMessage'),error.message,'error');return;}
+  routeCache=data||[];renderRoutes();
+}
+function renderRoutes(){
+ const q=normalizedSearchText($('routeSearch').value);
+ const rows=routeCache.filter(r=>normalizedSearchText([r.title,r.region,r.location,...(r.ecology_tags||[])].join(' ')).includes(q));
+ $('routesList').innerHTML=rows.length?rows.map(r=>`<article class="event-card"><div class="event-head"><div style="display:flex;gap:14px;align-items:center">${r.cover_image_path?`<img class="route-thumb" loading="lazy" src="${esc(routeUrl(r.cover_image_path))}" alt="">`:''}<div><h3>#${r.id}｜${esc(r.title)}</h3><div class="small">${esc(eventTypeText(r.event_type))}｜${esc(r.region||'未填地區')}</div></div></div><span class="status ${r.is_published?'open':'archived'}">${r.is_published?'已公開':'未公開'}</span></div><div class="actions"><button class="btn secondary" type="button" onclick="editRoute(${Number(r.id)})">編輯路線</button></div></article>`).join(''):'<div class="empty">沒有符合條件的路線。</div>';
+}
+function routePreview(url){if(routePreviewUrl){URL.revokeObjectURL(routePreviewUrl);routePreviewUrl=null;}const img=$('routeImagePreview');img.hidden=!url;if(url)img.src=url;else img.removeAttribute('src');}
+function openRoute(r=null){
+ if(routeSaving)return;
+ routeEditing=r;routeImagePath=r?.cover_image_path||null;
+ $('routeForm').reset();$('routeFormTitle').textContent=r?'編輯路線':'新增路線';
+ for(const k of [...routeTextFields,...routeNumberFields,...routeTimeFields]) $('route_'+k).value=r?.[k]??(['default_capacity','default_price','sort_order'].includes(k)?0:'');
+ $('route_event_type').value=r?.event_type||'family_day';$('route_difficulty').value=r?.difficulty||'';
+ $('route_ecology_tags').value=(r?.ecology_tags||[]).join(', ');
+ $('route_is_published').checked=!!r?.is_published;
+ document.querySelectorAll('[name=routeMonth]').forEach(x=>x.checked=r? (r.suitable_months||[]).includes(Number(x.value)):true);
+ document.querySelectorAll('[name=routeTransport]').forEach(x=>x.checked=(r?.transport_types||[]).includes(x.value));
+ routePreview(routeUrl(routeImagePath));clearMsg($('routeFormMessage'));$('routeFormWrap').hidden=false;$('routeFormWrap').scrollIntoView({behavior:'smooth'});
+}
+window.editRoute=id=>{const r=routeCache.find(x=>Number(x.id)===id);if(r)openRoute(r);};
+$('newRouteBtn').onclick=()=>openRoute();$('routeSearch').oninput=renderRoutes;
+$('cancelRouteBtn').onclick=()=>{if(!routeSaving){$('routeFormWrap').hidden=true;routePreview('');}};
+$('allRouteMonths').onclick=()=>document.querySelectorAll('[name=routeMonth]').forEach(x=>x.checked=true);
+$('routeImage').onchange=()=>{const f=$('routeImage').files[0];if(!f){routePreview(routeUrl(routeImagePath));return;}routePreview('');routePreviewUrl=URL.createObjectURL(f);$('routeImagePreview').src=routePreviewUrl;$('routeImagePreview').hidden=false;};
+$('removeRouteImage').onclick=()=>{if(routeSaving)return;routeImagePath=null;$('routeImage').value='';routePreview('');};
+async function compressRouteImage(file){
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('請選擇 JPEG、PNG 或 WebP。');
+ const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const c=document.createElement('canvas');const scale=Math.min(1,1600/Math.max(img.width,img.height));c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);for(const quality of [.82,.70,.55]){const b=await new Promise(resolve=>c.toBlob(resolve,'image/webp',quality));if(b&&b.type==='image/webp'&&b.size<=500*1024)return b;}throw Error('無法將照片壓縮至 500 KB，請改用較小照片。');}finally{URL.revokeObjectURL(url);}
+}
+$('routeForm').onsubmit=async e=>{
+ e.preventDefault();if(routeSaving)return;clearMsg($('routeFormMessage'));
+ const payload={};for(const k of routeTextFields)payload[k]=$('route_'+k).value.trim()||null;
+ for(const k of routeNumberFields){const v=$('route_'+k).value;payload[k]=v===''?(['default_capacity','default_price','sort_order'].includes(k)?0:null):Number(v);}
+ for(const k of routeTimeFields)payload[k]=$('route_'+k).value||null;
+ payload.event_type=$('route_event_type').value;payload.difficulty=$('route_difficulty').value||null;payload.is_published=$('route_is_published').checked;
+ payload.ecology_tags=$('route_ecology_tags').value.split(/[,，、]/).map(x=>x.trim()).filter(Boolean);
+ payload.transport_types=[...document.querySelectorAll('[name=routeTransport]:checked')].map(x=>x.value);
+ payload.suitable_months=[...document.querySelectorAll('[name=routeMonth]:checked')].map(x=>Number(x.value));
+ if(!payload.title||!payload.suitable_months.length||(payload.min_age!==null&&payload.max_age!==null&&payload.min_age>payload.max_age)||(payload.duration_minutes!==null&&payload.duration_minutes<=0)){msg($('routeFormMessage'),'請確認路線名稱、月份、年齡範圍與活動長度。','error');return;}
+ const id=routeEditing?.id;const oldPath=routeEditing?.cover_image_path;const file=$('routeImage').files[0];let uploaded=null;let committed=false;let writeAttempted=false;
+ routeSaving=true;for(const x of $('routeForm').querySelectorAll('input,select,textarea,button'))x.disabled=true;$('cancelRouteBtn').disabled=true;
+ try{
+  payload.cover_image_path=routeImagePath;
+  if(file){const blob=await compressRouteImage(file);const path='covers/'+crypto.randomUUID()+'.webp';const {error}=await routeStorage.upload(path,blob,{contentType:'image/webp',cacheControl:'31536000',upsert:false});if(error)throw error;uploaded=path;payload.cover_image_path=path;}
+  writeAttempted=true;
+  const query=id?client.from('routes').update(payload).eq('id',id):client.from('routes').insert(payload);
+  const {data,error}=await query.select().single();if(error)throw error;committed=true;
+  routeEditing=data;routeImagePath=data.cover_image_path;$('routeImage').value='';routePreview(routeUrl(routeImagePath));$('routeFormTitle').textContent='編輯路線';
+  // Preserve old images: an existing public URL may be in use elsewhere.
+  await loadRoutes();msg($('routeFormMessage'),'路線已儲存。','success');
+ }catch(err){if(uploaded&&!writeAttempted){await routeStorage.remove([uploaded]).catch(()=>{});}msg($('routeFormMessage'),(committed?'已儲存，但重新讀取失敗：':'儲存未確認：')+(err.message||String(err)),'error');}
+ finally{routeSaving=false;for(const x of $('routeForm').querySelectorAll('input,select,textarea,button'))x.disabled=false;$('cancelRouteBtn').disabled=false;}
 };
 
 (async()=>{const {data}=await client.auth.getSession();await applySession(data.session)})();
