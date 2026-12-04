@@ -1527,20 +1527,26 @@ async function loadRoutes(){
 function renderRoutes(){
  const q=normalizedSearchText($('routeSearch').value);
  const rows=routeCache.filter(r=>normalizedSearchText([r.title,r.region,r.location,...(r.ecology_tags||[])].join(' ')).includes(q));
- $('routesList').innerHTML=rows.length?rows.map(r=>`<article class="event-card"><div class="event-head"><div style="display:flex;gap:14px;align-items:center">${r.cover_image_path?`<img class="route-thumb" loading="lazy" src="${esc(routeUrl(r.cover_image_path))}" alt="">`:''}<div><h3>#${r.id}｜${esc(r.title)}</h3><div class="small">${esc(eventTypeText(r.event_type))}｜${esc(r.region||'未填地區')}</div></div></div><span class="status ${r.is_published?'open':'archived'}">${r.is_published?'已公開':'未公開'}</span></div><div class="actions"><button class="btn secondary" type="button" onclick="editRoute(${Number(r.id)})">編輯路線</button><button class="btn secondary" type="button" onclick="createEventFromRoute(${Number(r.id)})">建立新場次</button></div></article>`).join(''):'<div class="empty">沒有符合條件的路線。</div>';
+ $('routesList').innerHTML=rows.length?rows.map(r=>`<article class="event-card"><div class="event-head"><div style="display:flex;gap:14px;align-items:center">${r.cover_image_path?`<img class="route-thumb" loading="lazy" src="${esc(routeUrl(r.cover_image_path))}" alt="">`:''}<div><h3>#${r.id}｜${esc(r.title)}</h3><div class="small">${esc(eventTypeText(r.event_type))}｜${esc(r.region||'未填地區')}</div></div></div><span class="status ${r.is_published?'open':'archived'}">${r.is_published?'已公開':'未公開'}</span></div><div class="actions"><button class="btn secondary" type="button" onclick="editRoute(${Number(r.id)})">編輯路線</button><button class="btn secondary" type="button" onclick="duplicateRoute(${Number(r.id)})">複製路線</button><button class="btn secondary" type="button" onclick="createEventFromRoute(${Number(r.id)})">建立新場次</button></div></article>`).join(''):'<div class="empty">沒有符合條件的路線。</div>';
 }
 function routePreview(url){if(routePreviewUrl){URL.revokeObjectURL(routePreviewUrl);routePreviewUrl=null;}const img=$('routeImagePreview');img.hidden=!url;if(url)img.src=url;else img.removeAttribute('src');}
-function openRoute(r=null){
+function openRoute(r=null,mode='edit'){
  if(routeSaving)return;
- routeEditing=r;routeImagePath=r?.cover_image_path||null;
- $('routeForm').reset();$('routeFormTitle').textContent=r?'編輯路線':'新增路線';
+ const isDuplicate=mode==='duplicate';
+ routeEditing=isDuplicate?null:r;routeImagePath=r?.cover_image_path||null;
+ $('routeForm').reset();$('routeFormTitle').textContent=isDuplicate?'複製路線':r?'編輯路線':'新增路線';
  for(const k of [...routeTextFields,...routeNumberFields,...routeTimeFields]) $('route_'+k).value=r?.[k]??(['default_capacity','default_price','sort_order'].includes(k)?0:'');
  $('route_event_type').value=r?.event_type||'family_day';$('route_difficulty').value=r?.difficulty||'';
  $('route_ecology_tags').value=(r?.ecology_tags||[]).join(', ');
- $('route_is_published').checked=!!r?.is_published;
+ $('route_is_published').checked=!isDuplicate&&!!r?.is_published;
  document.querySelectorAll('[name=routeMonth]').forEach(x=>x.checked=r? (r.suitable_months||[]).includes(Number(x.value)):true);
  document.querySelectorAll('[name=routeTransport]').forEach(x=>x.checked=(r?.transport_types||[]).includes(x.value));
  routePreview(routeUrl(routeImagePath));clearMsg($('routeFormMessage'));$('routeFormWrap').hidden=false;$('routeFormWrap').scrollIntoView({behavior:'smooth'});
+ if(isDuplicate){
+  const suffix='（副本）';
+  $('route_title').value=(r?.title||'').slice(0,200-suffix.length)+suffix;
+  msg($('routeFormMessage'),`已複製路線 #${r.id} 的內容。請修改路線名稱、預設場次名稱與其他資料，確認後再儲存。新路線預設未公開，不會複製活動關聯；封面沿用原圖片網址，可另行更換。`,'success');
+ }
 }
 // Import only event-level facts into a new, unsaved route form.
 window.createRouteFromEvent=id=>{
@@ -1574,6 +1580,13 @@ window.createRouteFromEvent=id=>{
   msg($("routeFormMessage"),`已帶入活動 #${e.id} 的資料。尚未儲存或關聯原活動。請確認是否已有相同路線、活動分類、適合月份（預設全年）、年齡、交通、公開介紹及報名模板內的日期或個人資訊；確認後再儲存。 `,"success");
 };
 window.editRoute=id=>{const r=routeCache.find(x=>Number(x.id)===id);if(r)openRoute(r);};
+window.duplicateRoute=id=>{
+ if(routeSaving)return;
+ const r=routeCache.find(x=>String(x.id)===String(id));if(!r)return;
+ const warning=$('routeFormWrap').hidden?'':'\n目前開啟的路線表單若有未儲存內容，將被捨棄。';
+ if(!confirm(`複製路線 #${r.id}「${r.title}」？新路線預設未公開，不會複製既有活動。${warning}`))return;
+ openRoute(r,'duplicate');
+};
 $('newRouteBtn').onclick=()=>openRoute();$('routeSearch').oninput=renderRoutes;
 $('cancelRouteBtn').onclick=()=>{if(!routeSaving){$('routeFormWrap').hidden=true;routePreview('');}};
 $('allRouteMonths').onclick=()=>document.querySelectorAll('[name=routeMonth]').forEach(x=>x.checked=true);
