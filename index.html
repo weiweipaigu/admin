@@ -365,7 +365,7 @@
 </article>
 </div>
 
-<div id="mediaTab" hidden><article class="card"><h2>網站素材管理</h2><p class="small">草稿儲存不會改變首頁；正式發布或回復版本會更新正式首頁。素材網址公開，請勿上傳私人照片。</p><div id="mediaMessage" class="message" role="status"></div><div id="mediaControls" hidden><div class="toolbar"><label>素材分類 <select id="mediaGroup"></select></label><button type="button" class="btn secondary" id="mediaReload">重新讀取</button></div><p id="mediaVersion" class="small"></p><p id="mediaChanges" role="status"></p><div class="media-filter"><label for="mediaOnlyChanged"><input type="checkbox" id="mediaOnlyChanged"><span>只顯示有變更的素材（全部分類）</span></label><span id="mediaVisibleCount" class="small" role="status"></span></div><div id="mediaList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px"></div><hr><div class="actions"><button class="btn" type="button" id="mediaPublish">正式發布</button><select id="mediaHistory" aria-label="歷史版本"></select><button class="btn secondary" type="button" id="mediaRestore">回復所選版本</button></div></div></article></div>
+<div id="mediaTab" hidden><article class="card"><h2>網站素材管理</h2><p class="small">草稿儲存不會改變首頁；正式發布或回復版本會更新正式首頁。素材網址公開，請勿上傳私人照片。</p><div id="mediaMessage" class="message" role="status"></div><div id="mediaControls" hidden><div class="toolbar"><label>素材分類 <select id="mediaGroup"></select></label><button type="button" class="btn secondary" id="mediaReload">重新讀取</button><button type="button" class="btn secondary" id="mediaPreviewOpen">預覽完整首頁</button></div><section id="mediaPreviewPanel" hidden class="card" style="margin-bottom:16px"><div class="toolbar"><div><h3>首頁草稿預覽</h3><p class="small">僅顯示已儲存草稿，不會正式發布。活動及商品仍使用公開資料。</p></div><button id="mediaPreviewClose" type="button" class="btn secondary">關閉預覽</button></div><div class="toolbar"><div><button id="mediaPreviewDesktop" type="button" class="btn secondary" aria-pressed="true">桌面版</button> <button id="mediaPreviewMobile" type="button" class="btn secondary" aria-pressed="false">手機版</button></div><button id="mediaPreviewRefresh" type="button" class="btn secondary">更新草稿預覽</button></div><p id="mediaPreviewStatus" role="status"></p><div style="overflow:auto;background:var(--bg);padding:6px"><iframe id="mediaPreviewFrame" title="首頁草稿預覽" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" style="display:block;width:100%;height:75vh;min-height:420px;border:1px solid var(--line);margin:auto;background:white"></iframe></div></section><p id="mediaVersion" class="small"></p><p id="mediaChanges" role="status"></p><div class="media-filter"><label for="mediaOnlyChanged"><input type="checkbox" id="mediaOnlyChanged"><span>只顯示有變更的素材（全部分類）</span></label><span id="mediaVisibleCount" class="small" role="status"></span></div><div id="mediaList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px"></div><hr><div class="actions"><button class="btn" type="button" id="mediaPublish">正式發布</button><select id="mediaHistory" aria-label="歷史版本"></select><button class="btn secondary" type="button" id="mediaRestore">回復所選版本</button></div></div></article></div>
 <div id="routesTab" hidden><article class="card"><div class="toolbar"><div><h2>活動路線管理</h2><p class="small">管理可重複使用的路線與場次模板。可從路線建立新場次，或將既有活動關聯至路線。</p></div><button class="btn" id="newRouteBtn" type="button">＋ 新增路線</button></div><div id="routesMessage" class="message"></div><div class="field"><label for="routeSearch">搜尋路線</label><input id="routeSearch" type="search" placeholder="名稱、地區、主題"></div><div id="routesList" class="events-grid"></div><section id="routeFormWrap" hidden style="margin-top:24px"><hr style="border:0;border-top:1px solid var(--line)"><div class="toolbar"><h2 id="routeFormTitle">新增路線</h2><button id="cancelRouteBtn" class="btn secondary" type="button">取消</button></div><form id="routeForm"><h3>公開介紹</h3><div class="form-grid"><div class="field "><label for="route_title">路線名稱</label><input type="text" id="route_title" required maxlength="200"></div><div class="field"><label for="route_event_type">活動分類</label><select id="route_event_type" required><option value="">請選擇活動分類</option><option value="family_day">日間親子活動</option><option value="night">夜間觀察活動</option><option value="special">社群特別活動</option></select></div><div class="field "><label for="route_region">縣市／行政區</label><input type="text" id="route_region"></div><div class="field "><label for="route_location">活動地點</label><input type="text" id="route_location"></div><div class="field "><label for="route_min_age">最低建議年齡</label><input type="number" id="route_min_age" min="0" step="1"></div><div class="field "><label for="route_max_age">最高建議年齡</label><input type="number" id="route_max_age" min="0" step="1"></div><div class="field "><label for="route_age_note">年齡補充</label><input type="text" id="route_age_note"></div><div class="field full"><label for="route_transport_info">交通資訊</label><textarea id="route_transport_info"></textarea></div><div class="field "><label for="route_duration_minutes">活動長度（分鐘）</label><input type="number" id="route_duration_minutes" min="0" step="1"></div><div class="field"><label for="route_difficulty">體能難度</label><select id="route_difficulty"><option value="">未設定</option><option value="low">低</option><option value="medium">中</option><option value="high">高</option></select></div><div class="field full"><label>交通方式</label><div class="route-checks"><label><input type="checkbox" name="routeTransport" value="mrt"> 捷運</label><label><input type="checkbox" name="routeTransport" value="bus"> 公車</label><label><input type="checkbox" name="routeTransport" value="train"> 火車</label><label><input type="checkbox" name="routeTransport" value="car"> 自行開車</label><label><input type="checkbox" name="routeTransport" value="walk"> 步行</label><label><input type="checkbox" name="routeTransport" value="other"> 其他</label></div></div><div class="field full"><label>適合月份</label><div class="route-checks"><label><input type="checkbox" name="routeMonth" value="1"> 1 月</label><label><input type="checkbox" name="routeMonth" value="2"> 2 月</label><label><input type="checkbox" name="routeMonth" value="3"> 3 月</label><label><input type="checkbox" name="routeMonth" value="4"> 4 月</label><label><input type="checkbox" name="routeMonth" value="5"> 5 月</label><label><input type="checkbox" name="routeMonth" value="6"> 6 月</label><label><input type="checkbox" name="routeMonth" value="7"> 7 月</label><label><input type="checkbox" name="routeMonth" value="8"> 8 月</label><label><input type="checkbox" name="routeMonth" value="9"> 9 月</label><label><input type="checkbox" name="routeMonth" value="10"> 10 月</label><label><input type="checkbox" name="routeMonth" value="11"> 11 月</label><label><input type="checkbox" name="routeMonth" value="12"> 12 月</label></div><button class="text-btn" id="allRouteMonths" type="button">選取全年</button></div><div class="field "><label for="route_ecology_tags">生態主題（逗號分隔）</label><input type="text" id="route_ecology_tags"></div><div class="field full"><label for="route_short_description">卡片簡介</label><textarea id="route_short_description"></textarea></div><div class="field full"><label for="route_description">完整介紹</label><textarea id="route_description"></textarea></div><div class="field full"><label for="routeImage">封面照片（JPEG／PNG／WebP）</label><input id="routeImage" type="file" accept="image/jpeg,image/png,image/webp"><img id="routeImagePreview" hidden alt="封面預覽" style="width:min(100%,360px);aspect-ratio:16/10;object-fit:cover;border-radius:12px"><span class="small">儲存時自動縮圖及壓縮，照片網址可公開存取。</span><button class="text-btn" id="removeRouteImage" type="button">移除封面</button></div></div><h3>場次預設模板</h3><p class="small">模板可能被公開讀取，請勿填入私人資料。</p><div class="form-grid"><div class="field "><label for="route_default_event_title">預設場次名稱</label><input type="text" id="route_default_event_title"></div><div class="field "><label for="route_default_start_time">預設開始時間</label><input type="time" id="route_default_start_time"></div><div class="field "><label for="route_default_end_time">預設結束時間</label><input type="time" id="route_default_end_time"></div><div class="field "><label for="route_default_capacity">預設名額</label><input type="number" id="route_default_capacity" min="0" step="1"></div><div class="field "><label for="route_default_price">預設費用</label><input type="number" id="route_default_price" min="0" step="1"></div><div class="field full"><label for="route_default_event_description">報名說明模板</label><textarea id="route_default_event_description"></textarea></div><div class="field "><label for="route_sort_order">顯示排序（小至大）</label><input type="number" id="route_sort_order"></div><div class="field"><label><input id="route_is_published" type="checkbox" style="width:auto"> 公開路線</label></div></div><button class="btn" id="saveRouteBtn" type="submit">儲存路線</button><div id="routeFormMessage" class="message"></div></form></section></article></div>
 <div id="eventFormWrap" hidden style="margin-top:18px">
 <article class="card">
@@ -616,7 +616,7 @@ const DEFAULT_EVENT_DESCRIPTION=`參加者適齡:
 
 
 async function applySession(session){
-  mediaEpoch++; mediaAllowed=false; mediaRows=[]; $("mediaTab").hidden=true; $("mediaControls").hidden=true; $("mediaList").replaceChildren(); $("mediaHistory").replaceChildren(); $("mediaGroup").replaceChildren(); document.querySelector('[data-tab="media"]').hidden=true;
+  mediaPreviewClose(); mediaEpoch++; mediaAllowed=false; mediaRows=[]; $("mediaTab").hidden=true; $("mediaControls").hidden=true; $("mediaList").replaceChildren(); $("mediaHistory").replaceChildren(); $("mediaGroup").replaceChildren(); document.querySelector('[data-tab="media"]').hidden=true;
   if(session?.user){
     $("loginSection").hidden=true;$("adminSection").hidden=false;$("logoutBtn").hidden=false;$("loginUser").textContent=session.user.email||"已登入";
     await loadRoutes();
@@ -645,7 +645,7 @@ document.querySelectorAll(".tab-btn").forEach(btn=>btn.onclick=async()=>{
   $("emailTab").hidden=tab!=="email";
   $("routesTab").hidden=tab!=="routes";
   $("mediaTab").hidden=tab!=="media";
-  if(tab==="media") await mediaLoad();
+  if(tab==="media") await mediaLoad(); else mediaPreviewClose();
   if(tab==="routes") await loadRoutes();
   $("eventFormWrap").hidden=true;
   if(tab==="email") await loadEmailSettings();
@@ -1666,9 +1666,53 @@ async function mediaLoad(){
  $("mediaVersion").textContent="目前發布版本 #"+results[1].data.version_id+"｜46 個素材位置";const history=$("mediaHistory");history.replaceChildren();for(const v of results[2].data)mediaOpt(history,v.id,"版本 #"+v.id+" · "+new Date(v.published_at).toLocaleString("zh-TW",{timeZone:"Asia/Taipei"}));$("mediaControls").hidden=false;mediaRender();return true;
  }catch(e){if(epoch===mediaEpoch){$("mediaControls").hidden=true;mediaNotice("素材讀取失敗："+e.message,"error")}return false}
 }
-async function mediaWork(task){if(mediaBusy||!mediaAllowed)return;mediaBusy=true;const epoch=mediaEpoch;const controls=$("mediaControls");for(const x of controls.querySelectorAll("button,input,select"))x.disabled=true;$("logoutBtn").disabled=true;try{const message=await task();if(epoch===mediaEpoch){if(await mediaLoad())mediaNotice(message)}}catch(e){if(epoch===mediaEpoch)mediaNotice("操作失敗："+e.message+"；若檔案已上傳但草稿未儲存，請重新讀取確認。","error")}finally{mediaBusy=false;for(const x of controls.querySelectorAll("button,input,select"))x.disabled=false;$("logoutBtn").disabled=false;$("mediaPublish").disabled=!mediaRows.some(mediaChanged)}}
+async function mediaWork(task){if(mediaBusy||!mediaAllowed)return;mediaBusy=true;const epoch=mediaEpoch;const controls=$("mediaControls");for(const x of controls.querySelectorAll("button,input,select"))x.disabled=true;$("logoutBtn").disabled=true;try{const message=await task();if(epoch===mediaEpoch){if(await mediaLoad()){mediaNotice(message);if(!$("mediaPreviewPanel").hidden)mediaPreviewClose()}}}catch(e){if(epoch===mediaEpoch)mediaNotice("操作失敗："+e.message+"；若檔案已上傳但草稿未儲存，請重新讀取確認。","error")}finally{mediaBusy=false;for(const x of controls.querySelectorAll("button,input,select"))x.disabled=false;$("logoutBtn").disabled=false;$("mediaPublish").disabled=!mediaRows.some(mediaChanged)}}
+const mediaPreviewOrigin="https://www.weiweipaigu.com";
+let mediaPreviewId=null,mediaPreviewTimer=null;
+function mediaPreviewClose(){
+ clearTimeout(mediaPreviewTimer);mediaPreviewId=null;
+ $("mediaPreviewPanel").hidden=true;
+ $("mediaPreviewFrame").removeAttribute("src");
+ $("mediaPreviewStatus").textContent="";
+}
+function mediaPreviewSend(){
+ if(!mediaAllowed||mediaBusy||mediaRows.length!==46||$("mediaPreviewPanel").hidden)return;
+ clearTimeout(mediaPreviewTimer);
+ const id=crypto.randomUUID();mediaPreviewId=id;
+ const manifest=Object.fromEntries(mediaRows.map(r=>[r.slot_key,r.draft_path||null]));
+ $("mediaPreviewStatus").textContent="正在套用草稿…";
+ $("mediaPreviewFrame").contentWindow.postMessage({type:"site-media-preview",id,manifest},mediaPreviewOrigin);
+ mediaPreviewTimer=setTimeout(()=>{if(mediaPreviewId===id)$("mediaPreviewStatus").textContent="預覽未能確認草稿已套用。請確認首頁版本已部署，再重新整理預覽。";},10000);
+}
+window.addEventListener("message",e=>{
+ if(e.origin!==mediaPreviewOrigin||e.source!==$("mediaPreviewFrame").contentWindow||!mediaPreviewId||!mediaAllowed||$("mediaPreviewPanel").hidden||e.data?.type!=="site-media-preview-result"||e.data.id!==mediaPreviewId)return;
+ clearTimeout(mediaPreviewTimer);
+ $("mediaPreviewStatus").textContent=e.data.ok?"已套用草稿清單（未發布）。個別素材載入仍需目視確認。":"草稿套用失敗，請重新整理預覽。";
+});
+$("mediaPreviewFrame").addEventListener("load",mediaPreviewSend);
+$("mediaPreviewOpen").onclick=()=>{
+ if(!mediaAllowed||mediaBusy||mediaRows.length!==46)return;
+ $("mediaPreviewPanel").hidden=false;
+ $("mediaPreviewStatus").textContent="正在載入首頁…";
+ $("mediaPreviewFrame").src=mediaPreviewOrigin+"/?admin-preview=1";
+ clearTimeout(mediaPreviewTimer);mediaPreviewTimer=setTimeout(()=>{if(!$("mediaPreviewPanel").hidden)$("mediaPreviewStatus").textContent="首頁載入逾時，請關閉後重新預覽。";},15000);
+ $("mediaPreviewPanel").scrollIntoView({behavior:"smooth",block:"start"});
+};
+$("mediaPreviewClose").onclick=mediaPreviewClose;
+$("mediaPreviewRefresh").onclick=async()=>{
+ if(!mediaAllowed||mediaBusy)return;
+ if(await mediaLoad())mediaPreviewSend();else mediaPreviewClose();
+};
+function mediaPreviewSize(mobile){
+ $("mediaPreviewFrame").style.width=mobile?"390px":"100%";
+ $("mediaPreviewFrame").style.maxWidth=mobile?"none":"100%";
+ $("mediaPreviewDesktop").setAttribute("aria-pressed",String(!mobile));
+ $("mediaPreviewMobile").setAttribute("aria-pressed",String(mobile));
+}
+$("mediaPreviewDesktop").onclick=()=>mediaPreviewSize(false);
+$("mediaPreviewMobile").onclick=()=>mediaPreviewSize(true);
 $("mediaGroup").onchange=()=>{$("mediaOnlyChanged").checked=false;mediaRender()};$("mediaOnlyChanged").onchange=mediaRender;
-$("mediaReload").onclick=()=>{if(!mediaBusy)mediaLoad()};
+$("mediaReload").onclick=()=>{if(!mediaBusy){mediaPreviewClose();mediaLoad()}};
 $("mediaPublish").onclick=()=>{if(mediaRows.some(mediaChanged)&&confirm("確定發布 "+mediaRows.filter(mediaChanged).length+" 個素材變更？正式首頁會採用全部草稿。"))mediaWork(async()=>{const x=await client.rpc("site_media_publish");if(x.error)throw x.error;return "已發布版本 #"+x.data})};
 $("mediaRestore").onclick=()=>{const v=Number($("mediaHistory").value);if(Number.isSafeInteger(v)&&v>0&&confirm("回復版本 #"+v+"？這會取代全部現有草稿、更新正式首頁，並建立新的發布版本。"))mediaWork(async()=>{const x=await client.rpc("site_media_restore",{p_version:v});if(x.error)throw x.error;return "已回復並建立版本 #"+x.data})};
 
