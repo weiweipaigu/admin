@@ -116,6 +116,8 @@
     .media-filter label{display:flex;align-items:center;gap:10px;min-width:0;min-height:44px;cursor:pointer;color:var(--text)}
     #mediaOnlyChanged{width:20px;height:20px;flex:0 0 20px;margin:0;padding:0;accent-color:var(--accent);cursor:pointer}
     #mediaOnlyChanged:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .media-slot-guidance{font-size:.85rem;line-height:1.55;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:12px;overflow-wrap:anywhere}
+    .media-slot-guidance p{margin:0 0 6px}.media-slot-guidance p:last-child{margin:0}
 </style>
 </head>
 <body>
@@ -1640,13 +1642,30 @@ function mediaURL(slot,path){return path?mediaBucket.getPublicUrl(path).data.pub
 async function mediaCheckAccess(){const epoch=mediaEpoch;try{const {data,error}=await client.rpc("site_media_is_admin");if(epoch!==mediaEpoch)return;mediaAllowed=!error&&data===true;document.querySelector('[data-tab="media"]').hidden=!mediaAllowed;}catch(e){console.warn("Media access check failed",e)}}
 function mediaOpt(select,value,label){const o=document.createElement("option");o.value=String(value);o.textContent=label;select.append(o)}
 function mediaChanged(r){return (mediaLive[r.slot_key]||null)!==(r.draft_path||null)}
+const mediaWildlifeNames=["中華珈蟌","印度蜓蜥","台灣紫嘯鶇","大綠目天蠶蛾","大赤鼯鼠","洪氏大疣蛛","紅圓翅鍬形蟲","艾氏樹蛙","蒼鷺","金絲蛇","黃喉貂"];
+const mediaHeroNames={"field-trip.webp":"戶外探索活動（主視覺 03／影片封面）","fireflies.webp":"夜間螢火蟲光跡（主視覺 02）","intro.mp4":"首頁主視覺影片","rabbit.webp":"夜間草地上的兔子（主視覺 01）","road-bird.webp":"雨後道路上的鳥（主視覺 04）"};
+const mediaSharedSlots={"03_family/family-05.webp":"活動介紹卡片","04_night/night-03.webp":"活動介紹卡片","05_education/education-01.webp":"活動介紹卡片","03_family/family-03.webp":"首頁路線備用封面","04_night/night-06.webp":"首頁路線備用封面","03_family/family-07.webp":"首頁路線備用封面","06_about/about-04.webp":"首頁講師介紹主圖"};
+function mediaSlotInfo(slot){
+ const [,group,file]=slot.split("/");
+ const n=Number(file?.match(/-(\d+)\.webp$/)?.[1]);
+ const photoLimit="JPG／PNG／WebP，原檔上限 30 MiB；自動轉 WebP，最長邊最多 1920 px。";
+ if(group==="01_HERO")return {name:mediaHeroNames[file]||file,usage:"首頁 HERO 輪播；不同螢幕會裁切，主體宜置中。",spec:"建議 1920 × 1080 px（16:9）",limit:file.endsWith(".mp4")?"MP4，上限 15 MiB；影片不會自動壓縮。":photoLimit};
+ if(group==="02_Wildlife")return {name:mediaWildlifeNames[n-1]||file,usage:"生物圖鑑"+([3,5,10,11].includes(n)?"、森林互動生物介紹":"")+"；請維持對應物種，首頁名稱不會隨照片變更。",spec:"建議 1200 × 900 px（4:3），主體保留完整。",limit:photoLimit};
+ if(group==="07_Logo")return {name:"品牌 Logo",usage:"首頁導覽列品牌標誌；使用完整圖案，不裁切。",spec:"建議 512 × 512 px（1:1），透明背景 PNG／WebP。",limit:photoLimit};
+ const names={"03_family":"親子自然探索","04_night":"夜間生態導覽","05_education":"其他活動邀約","06_about":"講師工作紀錄"};
+ return {name:n&&names[group]?names[group]+" "+String(n).padStart(2,"0"):file,usage:"首頁活動相簿"+(mediaSharedSlots[group+"/"+file]?"、"+mediaSharedSlots[group+"/"+file]:"")+"；相簿可保留原比例，卡片可能裁切。",spec:"建議 1600 × 1200 px（4:3）",limit:photoLimit};
+}
 function mediaRender(){
  const el=$("mediaList");el.replaceChildren();
  const changed=mediaRows.filter(mediaChanged);$("mediaChanges").textContent="待發布變更："+changed.length+" / "+mediaRows.length+" 個素材";$("mediaPublish").disabled=mediaBusy||!changed.length;
  const rows=$("mediaOnlyChanged").checked?changed:mediaRows.filter(r=>r.slot_key.split("/")[1]===$("mediaGroup").value);$("mediaVisibleCount").textContent="目前顯示 "+rows.length+" 個素材";if(!rows.length)el.textContent="目前沒有待發布變更。";
  for(const r of rows){
  const card=document.createElement("article");card.className="card";
- const title=document.createElement("h3");title.textContent=r.slot_key.split("/").pop();card.append(title);
+ const info=mediaSlotInfo(r.slot_key);
+ const title=document.createElement("h3");title.textContent=info.name;card.append(title);
+ const filename=document.createElement("p");filename.className="small";filename.style.overflowWrap="anywhere";filename.textContent=r.slot_key.split("/").pop();card.append(filename);
+ const guidance=document.createElement("div");guidance.className="media-slot-guidance";
+ for(const [label,value] of [["用途",info.usage],["建議規格",info.spec],["上傳規則",info.limit]]){const p=document.createElement("p");const strong=document.createElement("strong");strong.textContent=label+"：";p.append(strong,document.createTextNode(value));guidance.append(p)}card.append(guidance);
  const preview=document.createElement(r.media_kind==="video"?"video":"img");preview.style.cssText="width:100%;height:145px;object-fit:contain;background:#eee;border-radius:8px";preview.src=mediaURL(r.slot_key,r.draft_path);if(r.media_kind==="video"){preview.controls=true;preview.preload="none"}else{preview.loading="lazy";preview.alt=title.textContent}const draftLabel=document.createElement("p");draftLabel.className="small";draftLabel.textContent="草稿預覽";card.append(draftLabel,preview);
  if(mediaChanged(r)){const liveLabel=document.createElement("p");liveLabel.className="small";liveLabel.textContent="目前正式首頁";const livePreview=preview.cloneNode(false);livePreview.src=mediaURL(r.slot_key,mediaLive[r.slot_key]||null);card.append(liveLabel,livePreview)}
  const state=document.createElement("p");state.className="small";state.textContent=(r.draft_path?"草稿：已抽換":"草稿：GitHub 原始素材")+( (mediaLive[r.slot_key]||null)!==(r.draft_path||null)?"｜尚未發布":"｜與發布版一致");card.append(state);
