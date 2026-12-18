@@ -1,0 +1,5 @@
+# Security 1.2
+
+SQL changes: preserve public RPC signatures and grants, v2 delegates to v3. Server length limits match Booking; maximum 5 successful submissions per email/event in 10 minutes, including cancelled records. Existing event lock serializes this check. Lookup maximum 30 attempts per existing order per 10 minutes; unknown UUIDs allocate nothing. Limit returns null like a nonmatching lookup. Counters contain internal registration ID only, one row per order, deleted with registration. Not an IP limiter, CAPTCHA, or protection against rotating identifiers/distributed attacks. No claim of comprehensive bot protection. Shopping rate limiting deferred pending design. Error logs retain existing protected delivery records; suppress raw provider errors and nonessential recipient responses. Historical logs unchanged.
+
+Merge then apply SQL and deploy two Edge Functions with JWT enabled. Verify valid booking, waitlist, lookup and mail with controlled test data; verify limits in isolated transactional tests. Rollback SQL restores original RPCs and removes only counter table. Restore previous Edge versions 17 and 8 if needed. No production changes made by PR.

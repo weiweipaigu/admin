@@ -265,7 +265,7 @@ Deno.serve(async (req) => {
     if (!recipientEmail || !recipientEmail.includes("@")) {
       console.warn("SKIP_INVALID_EMAIL", {
         registration_id: registration.id,
-        email: recipientEmail || null,
+
       });
       continue;
     }
@@ -408,13 +408,11 @@ Deno.serve(async (req) => {
           event_id: eventId,
           batch: i + 1,
           status: response.status,
-          response: data ?? raw,
+
         });
 
         throw new Error(
-          `Resend batch failed (${response.status}): ${
-            typeof data === "object" ? JSON.stringify(data) : raw
-          }`,
+          `Resend batch failed (${response.status})`,
         );
       }
 
@@ -445,7 +443,7 @@ Deno.serve(async (req) => {
         });
       }
     } catch (error) {
-      const errorText = error instanceof Error ? error.message : String(error);
+      const errorText = "活動通知寄送失敗，請檢查寄信服務狀態。";
 
       failedCount += batch.length;
 
@@ -540,22 +538,21 @@ Deno.serve(async (req) => {
     const ownerRaw = await ownerResponse.text();
 
     if (!ownerResponse.ok) {
-      ownerCopyError = `Owner copy failed (${ownerResponse.status}): ${ownerRaw}`.slice(0, 1000);
+      ownerCopyError = `Owner copy failed (${ownerResponse.status})`;
       console.error("OWNER_COPY_ERROR", {
         event_id: eventId,
         status: ownerResponse.status,
-        response: ownerRaw,
+
       });
     } else {
       ownerCopySent = true;
       console.log("OWNER_COPY_SUCCESS", {
         event_id: eventId,
-        email: OWNER_COPY_EMAIL,
+
       });
     }
   } catch (error) {
-    ownerCopyError =
-      error instanceof Error ? error.message : String(error);
+    ownerCopyError = "管理員副本寄送失敗";
 
     console.error("OWNER_COPY_EXCEPTION", {
       event_id: eventId,
