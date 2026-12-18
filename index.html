@@ -718,8 +718,16 @@ async function applySession(session){
     selectWorkspaceTab("events");
     $("workspaceContent").hidden=true;$("workspaceContent").setAttribute("aria-busy","true");$("workspaceLoading").hidden=false;
     for(const button of document.querySelectorAll(".workspace-nav .tab-btn"))button.disabled=true;
-    const access=mediaCheckAccess();
-    const results=await Promise.allSettled([loadRoutes(),loadEvents(),access]);
+    await mediaCheckAccess();
+    if(epoch!==mediaEpoch)return;
+    if(!mediaAllowed){
+      $("workspaceLoading").hidden=true;$("workspaceContent").hidden=true;
+      $("adminSection").hidden=true;$("loginSection").hidden=false;
+      document.body.classList.remove("workspace-active");
+      msg($("loginMessage"),"無法確認管理員權限，請登出後重新登入，或確認管理員白名單。","error");
+      return;
+    }
+    const results=await Promise.allSettled([loadRoutes(),loadEvents()]);
     if(epoch!==mediaEpoch)return;
     // Re-render after both caches settle so route associations are current.
     renderEvents();
