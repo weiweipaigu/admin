@@ -209,6 +209,15 @@
     @media(max-width:1200px){#eventsList .compact-event{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.compact-event-actions{grid-column:1/-1;justify-content:flex-start}.event-more .actions{justify-content:flex-start}}
     @media(max-width:650px){#eventsList .compact-event{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}.compact-event-meta{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.compact-registration-head{align-items:flex-start}.registration-quick{justify-content:flex-start}.event-more .actions{display:flex;flex-wrap:wrap}.event-more .actions .btn{width:auto}}
     @media(max-width:380px){.compact-event-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* CRM compact list: preserve existing workspace styles */
+.crm-filters{display:grid;grid-template-columns:minmax(170px,2fr) repeat(4,minmax(95px,1fr));gap:8px;align-items:end}
+.crm-filters .field{min-width:0;margin:0}.crm-filters input,.crm-filters select{min-width:0;width:100%}
+.crm-table-wrap{overflow-x:auto}.crm-table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed;min-width:660px}
+.crm-table th,.crm-table td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crm-table th:nth-child(1){width:17%}.crm-table th:nth-child(2){width:27%}.crm-table th:nth-child(3){width:8%}.crm-table th:nth-child(4){width:12%}.crm-table th:nth-child(5){width:23%}.crm-table th:nth-child(6){width:13%}
+.crm-table button{padding:5px 8px;font-size:12px;min-height:30px}.crm-table select{padding:4px;font-size:13px;min-width:0;width:100%}
+.crm-editor{padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0}.crm-editor .toolbar{flex-wrap:wrap}.crm-choice-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;max-height:180px;overflow:auto}.crm-choice-list label{display:inline-flex;gap:5px;align-items:center;padding:5px 8px;border:1px solid var(--line);border-radius:6px}.crm-choice-list input{width:auto;min-height:0}.crm-editor ul{max-height:180px;overflow:auto}.crm-note-input{min-height:70px}
+@media(max-width:800px){.crm-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-filters .field:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -388,8 +397,8 @@
 </div>
 
 <div id="crmTab" hidden><article class="card"><div class="toolbar"><div><h2>參加者管理</h2><p class="small">管理員專用。歷史有效報名次數不等同實際出席。生日缺漏者不自動合併。</p></div><button id="crmReload" class="btn secondary" type="button">重新讀取</button></div>
-<div class="form-grid"><div class="field"><label for="crmSearch">姓名／聯絡 Email</label><input id="crmSearch" type="search"></div><div class="field"><label for="crmRating">星級</label><select id="crmRating"><option value="">全部</option><option value="0">未評等</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></div><div class="field"><label for="crmTag">標籤篩選</label><select id="crmTag"><option value="">全部</option></select></div><div class="field"><label for="crmGroup">分類篩選</label><select id="crmGroup"><option value="">全部</option></select></div><div class="field"><label for="crmSort">排序</label><select id="crmSort"><option value="count">歷史次數</option><option value="rating">星級</option><option value="name">姓名</option></select></div></div>
-<div class="toolbar"><span id="crmCount" class="small"></span><button id="crmExport" class="btn secondary" type="button" disabled>匯出篩選後 Email</button></div><p class="small">匯出前請確認收件者同意接收邀約；不含生日、評級、標籤或私人備註。</p><div id="crmMessage" class="message" role="status"></div><div id="crmList"></div><div class="toolbar"><button id="crmPrev" class="btn secondary" type="button">上一頁</button><span id="crmPage" class="small"></span><button id="crmNext" class="btn secondary" type="button">下一頁</button></div></article></div>
+<div class="crm-filters"><div class="field"><label for="crmSearch">姓名／聯絡 Email</label><input id="crmSearch" type="search"></div><div class="field"><label for="crmRating">星級</label><select id="crmRating"><option value="">全部</option><option value="0">未評等</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></div><div class="field"><label for="crmTag">標籤篩選</label><select id="crmTag"><option value="">全部</option></select></div><div class="field"><label for="crmGroup">分類篩選</label><select id="crmGroup"><option value="">全部</option></select></div><div class="field"><label for="crmSort">排序</label><select id="crmSort"><option value="count">歷史次數</option><option value="rating">星級</option><option value="name">姓名</option></select></div></div>
+<div class="toolbar"><span id="crmCount" class="small"></span><button id="crmExport" class="btn secondary" type="button" disabled>匯出篩選後 Email</button></div><p class="small">匯出前請確認收件者同意接收邀約；不含生日、評級、標籤或私人備註。</p><div id="crmMessage" class="message" role="status"></div><div class="toolbar"><button id="crmNewTag" class="btn secondary" type="button">新增共用標籤</button><button id="crmNewGroup" class="btn secondary" type="button">新增共用分類</button></div><div id="crmEditor" class="crm-editor" hidden></div><div id="crmList" class="crm-table-wrap"></div><div class="toolbar"><button id="crmPrev" class="btn secondary" type="button">上一頁</button><span id="crmPage" class="small"></span><button id="crmNext" class="btn secondary" type="button">下一頁</button></div></article></div>
 <div id="emailTab" hidden>
 <article class="card">
   <div class="toolbar">
@@ -1088,9 +1097,11 @@ $("eventSelect").addEventListener("change",async()=>{
 });
 
 async function loadRegistrations(eventId){
+  if(!mediaAllowed)return;const epoch=mediaEpoch,request=++crmRegistrationRequest;
   const event=eventsCache.find(e=>e.id===eventId);currentEvent=event||null;
   $("registrationList").innerHTML='<div class="empty">正在讀取報名資料…</div>';
   const {data,error}=await client.from("registrations").select(`id,event_id,name,phone,email,line_id,quantity,status,payment_status,payment_due_at,promoted_at,created_at,public_reference,note,participants(id,name,birthday)`).eq("event_id",eventId).order("created_at",{ascending:true});
+  if(epoch!==mediaEpoch||request!==crmRegistrationRequest||!mediaAllowed||String(currentEvent?.id)!==String(eventId))return;
   if(error){msg($("adminMessage"),"無法讀取報名資料。","error");return}
 
   currentRegistrations=data||[];
@@ -1102,6 +1113,7 @@ async function loadRegistrations(eventId){
       .in("registration_id",ids)
       .order("created_at",{ascending:false});
 
+    if(epoch!==mediaEpoch||request!==crmRegistrationRequest||!mediaAllowed||String(currentEvent?.id)!==String(eventId))return;
     const latest=new Map();
     for(const log of (logs||[])){
       if(!latest.has(log.registration_id))latest.set(log.registration_id,log);
@@ -1109,7 +1121,17 @@ async function loadRegistrations(eventId){
     currentRegistrations=currentRegistrations.map(r=>({...r,email_log:latest.get(r.id)||null}));
   }
 
+  // Load private notes separately; a failed read must never overwrite an existing note.
+  const notes=new Map();let notesOk=true;
+  for(let i=0;i<currentRegistrations.length;i+=100){
+    const ids=currentRegistrations.slice(i,i+100).map(r=>r.id);
+    const {data,error}=await client.from("crm_registration_notes").select("registration_id,note").in("registration_id",ids);
+    if(epoch!==mediaEpoch||request!==crmRegistrationRequest||!mediaAllowed||String(currentEvent?.id)!==String(eventId))return;
+    if(error){notesOk=false;break}for(const n of data||[])notes.set(String(n.registration_id),n.note);
+  }
+  currentRegistrations=currentRegistrations.map(r=>({...r,crm_private_note:notes.get(String(r.id))||"",crm_note_ready:notesOk}));
   renderRegistrations();
+  if(!notesOk)for(const n of document.querySelectorAll("[data-crm-note-status]"))n.textContent="私人備註讀取失敗，請重新選擇活動。";
 }
 
 const expandedRegistrations=new Set();
@@ -1200,7 +1222,7 @@ function renderRegistrations(){
                   : `未自動寄送｜${dateTimeText(r.email_log.created_at)}`)
             : "尚無寄送紀錄"}</div>
         </div>
-        <div class="field"><label>管理員私人備註（客戶不可見）</label><textarea maxlength="2000" data-crm-note="${r.id}" disabled></textarea><div class="registration-actions"><button class="btn secondary" type="button" data-crm-note-load="${r.id}">讀取私人備註</button><button class="btn secondary" type="button" data-crm-note-save="${r.id}" disabled>儲存私人備註</button></div><div class="small" data-crm-note-status="${r.id}" role="status"></div></div>
+        <div class="field"><label for="crm-note-${r.id}">管理員私人備註（客戶不可見）</label><textarea id="crm-note-${r.id}" class="crm-note-input" maxlength="2000" data-crm-note="${r.id}" ${r.crm_note_ready?"":"disabled"}>${esc(r.crm_private_note||"")}</textarea><div class="registration-actions"><button class="btn secondary" type="button" data-crm-note-save="${r.id}" ${r.crm_note_ready?"":"disabled"}>存檔</button></div><div class="small" data-crm-note-status="${r.id}" role="status"></div></div>
         <h3>參加者</h3>
         <div class="table-wrap"><table class="participants-table">
           <thead><tr><th>#</th><th>姓名</th><th>生日</th></tr></thead>
@@ -2300,9 +2322,9 @@ $("mediaPublish").onclick=()=>{if(mediaBusy||mediaBatchQueue.size)return;if(medi
 $("mediaRestore").onclick=()=>{if(mediaBusy||mediaBatchQueue.size)return;const v=Number($("mediaHistory").value);if(Number.isSafeInteger(v)&&v>0&&confirm("回復版本 #"+v+"？這會取代全部現有草稿、更新正式首頁，並建立新的發布版本。"))mediaWork(async()=>{const x=await client.rpc("site_media_restore",{p_version:v});if(x.error)throw x.error;return "已回復並建立版本 #"+x.data})};
 
 
-let crmRows=[],crmProfiles=new Map(),crmFiltered=[],crmPageIndex=0,crmToken=0,crmBusy=false;
+let crmRows=[],crmProfiles=new Map(),crmFiltered=[],crmPageIndex=0,crmToken=0,crmBusy=false,crmRegistrationRequest=0,crmTaxonomy=[],crmDictionaryReady=false,crmSaving=false;
 function crmReset(){
- crmToken++;crmBusy=false;crmRows=[];crmProfiles.clear();crmFiltered=[];crmPageIndex=0;
+ crmToken++;crmRegistrationRequest++;crmBusy=false;crmSaving=false;crmDictionaryReady=false;crmTaxonomy=[];$("crmEditor").replaceChildren();$("crmEditor").hidden=true;currentRegistrations=[];currentEvent=null;$("registrationList").replaceChildren();crmRows=[];crmProfiles.clear();crmFiltered=[];crmPageIndex=0;
  $("crmList").replaceChildren();$("crmSearch").value="";$("crmRating").value="";$("crmTag").innerHTML='<option value="">全部</option>';$("crmGroup").innerHTML='<option value="">全部</option>';$("crmCount").textContent="";$("crmPage").textContent="";$("crmExport").disabled=true;clearMsg($("crmMessage"));
  for(const n of document.querySelectorAll("[data-crm-note]")){n.value="";n.disabled=true}for(const n of document.querySelectorAll("[data-crm-note-save]"))n.disabled=true;for(const n of document.querySelectorAll("[data-crm-note-status]"))n.textContent="";
 }
@@ -2312,35 +2334,42 @@ async function crmAll(table,cols,order,token){
  let out=[];for(let from=0;;from+=200){const {data,error}=await client.from(table).select(cols).order(order).range(from,from+199);if(token!==crmToken||!mediaAllowed)throw Error("session ended");if(error)throw error;out.push(...(data||[]));if((data||[]).length<200)return out;if(from>=100000)throw Error("資料量過大，請分批處理");}
 }
 async function crmLoad(){
- if(!mediaAllowed)return;const token=++crmToken;crmBusy=true;crmRows=[];crmProfiles.clear();crmFiltered=[];$("crmList").textContent="讀取中…";$("crmExport").disabled=true;clearMsg($("crmMessage"));
+ if(!mediaAllowed)return;const token=++crmToken;crmCloseEditor();crmDictionaryReady=false;crmTaxonomy=[];crmBusy=true;crmRows=[];crmProfiles.clear();crmFiltered=[];$("crmList").textContent="讀取中…";$("crmExport").disabled=true;clearMsg($("crmMessage"));
  try{
  const [regs,parts,events,profiles]=await Promise.all([crmAll("registrations","id,event_id,email,name,status","id",token),crmAll("participants","id,registration_id,name,birthday","id",token),crmAll("events","id,title,event_date,event_type","id",token),crmAll("crm_profiles","identity_key,rating,tags,groups,updated_at","identity_key",token)]);
  if(token!==crmToken||!mediaAllowed)return;
  const regMap=new Map(regs.map(r=>[String(r.id),r])),eventMap=new Map(events.map(e=>[String(e.id),e])),people=new Map();
  const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const d=Object.fromEntries(today.map(p=>[p.type,p.value]));const date=d.year+"-"+d.month+"-"+d.day;
  for(const p of parts){const r=regMap.get(String(p.registration_id));if(!r)continue;const e=eventMap.get(String(r.event_id));const key=crmKey(r,p);if(!people.has(key))people.set(key,{key,name:p.name,email:crmNorm(r.email),contact:r.name,uncertain:!p.birthday||!crmNorm(r.email)||!crmNorm(p.name),history:[],valid:new Set()});const row=people.get(key);row.history.push({event:e,reg:r});if(e&&e.event_date<date&&["pending","confirmed"].includes(r.status))row.valid.add(String(e.id));}
- crmProfiles=new Map(profiles.map(p=>[p.identity_key,p]));crmRows=[...people.values()];crmPageIndex=0;crmFilters();crmRender();
+ crmProfiles=new Map(profiles.map(p=>[p.identity_key,p]));crmRows=[...people.values()];crmPageIndex=0;try{crmTaxonomy=await crmAll("crm_taxonomy","id,kind,name","id",token);crmDictionaryReady=true}catch{crmDictionaryReady=false;crmTaxonomy=[]}if(token!==crmToken||!mediaAllowed)return;crmFilters();crmRender();if(!crmDictionaryReady)msg($("crmMessage"),"共用標籤字典尚未部署或讀取失敗，仍可查看既有清冊。","error");
  }catch(e){if(token===crmToken){$("crmList").replaceChildren();msg($("crmMessage"),"無法讀取 CRM，請確認 SQL 已部署後重試。","error")}}finally{if(token===crmToken)crmBusy=false}
 }
-function crmFilters(){for(const [id,field] of [["crmTag","tags"],["crmGroup","groups"]]){const el=$(id),old=el.value;el.replaceChildren(new Option("全部",""));const values=new Set();for(const row of crmRows)for(const v of crmProfiles.get(row.key)?.[field]||[])values.add(v);for(const v of [...values].sort())el.add(new Option(v,v));if(values.has(old))el.value=old}}
+function crmChoices(field){const values=new Set(crmTaxonomy.filter(t=>t.kind===field).map(t=>t.name));for(const p of crmProfiles.values())for(const v of p[field]||[])values.add(v);return [...values].sort((a,b)=>a.localeCompare(b,"zh-TW"))}
+function crmFilters(){for(const [id,field] of [["crmTag","tags"],["crmGroup","groups"]]){const el=$(id),old=el.value,values=crmChoices(field);el.replaceChildren(new Option("全部",""));for(const v of values)el.add(new Option(v,v));if(values.includes(old))el.value=old}}
+function crmCloseEditor(){$("crmEditor").replaceChildren();$("crmEditor").hidden=true}
+async function crmAddChoice(kind,provided){if(!mediaAllowed||!crmDictionaryReady||crmSaving)return null;const name=String(provided??prompt(kind==="tags"?"新增共用標籤":"新增共用分類")??"").trim();if(!name)return null;if(name.length>60){alert("最多60字");return null}if(crmChoices(kind).includes(name)&&crmTaxonomy.some(t=>t.kind===kind&&t.name===name))return name;const token=crmToken;crmSaving=true;try{const {error}=await client.from("crm_taxonomy").upsert({kind,name},{onConflict:"kind,name",ignoreDuplicates:true});if(token!==crmToken||!mediaAllowed)return null;if(error)throw error;if(!crmTaxonomy.some(t=>t.kind===kind&&t.name===name))crmTaxonomy.push({kind,name});crmFilters();return name}catch{if(token===crmToken)alert("新增失敗，請確認資料庫已部署");return null}finally{if(token===crmToken)crmSaving=false}}
+async function crmSaveProfile(r,patch){if(!mediaAllowed||crmSaving||crmBusy)return false;const token=crmToken;const old=crmProfiles.get(r.key)||{};const payload={identity_key:r.key,rating:old.rating??null,tags:old.tags||[],groups:old.groups||[],...patch};crmSaving=true;try{const {error}=await client.from("crm_profiles").upsert(payload,{onConflict:"identity_key"});if(token!==crmToken||!mediaAllowed)return false;if(error)throw error;crmProfiles.set(r.key,payload);crmFilters();return true}catch{if(token===crmToken)msg($("crmMessage"),"儲存失敗，請重試。","error");return false}finally{if(token===crmToken)crmSaving=false}}
+function crmOpenEditor(r){
+ if(!mediaAllowed||crmBusy||crmSaving)return;const token=crmToken,box=$("crmEditor"),p=crmProfiles.get(r.key)||{};box.replaceChildren();box.hidden=false;
+ const header=document.createElement("div");header.className="toolbar";const title=document.createElement("strong");title.textContent=r.name+" ｜ "+r.email;const close=document.createElement("button");close.type="button";close.className="btn secondary";close.textContent="關閉";close.onclick=crmCloseEditor;header.append(title,close);box.append(header);
+ const selections={tags:new Set(p.tags||[]),groups:new Set(p.groups||[])};
+ for(const [kind,label] of [["tags","標籤"],["groups","分類"]]){const heading=document.createElement("strong");heading.textContent=label;box.append(heading);const choices=document.createElement("div");choices.className="crm-choice-list";box.append(choices);const draw=()=>{choices.replaceChildren();for(const v of crmChoices(kind)){const item=document.createElement("label"),input=document.createElement("input");input.type="checkbox";input.checked=selections[kind].has(v);input.onchange=()=>{if(input.checked)selections[kind].add(v);else selections[kind].delete(v)};item.append(input,document.createTextNode(v));choices.append(item)}};draw();const add=document.createElement("button");add.type="button";add.className="btn secondary";add.textContent="新增"+label;add.disabled=!crmDictionaryReady;add.onclick=async()=>{add.disabled=true;const name=await crmAddChoice(kind);if(token!==crmToken||!add.isConnected)return;if(name){selections[kind].add(name);draw()}add.disabled=!crmDictionaryReady};box.append(add)}
+ const save=document.createElement("button");save.type="button";save.className="btn";save.textContent="存檔";save.onclick=async()=>{if(Object.values(selections).some(x=>x.size>30)){alert("標籤與分類各最多30項");return}save.disabled=true;if(await crmSaveProfile(r,{tags:[...selections.tags],groups:[...selections.groups]})){if(token===crmToken){crmCloseEditor();crmRender();msg($("crmMessage"),"已儲存。","success")}}else if(token===crmToken&&save.isConnected)save.disabled=false};box.append(save);
+ const history=document.createElement("details");const summary=document.createElement("summary");summary.textContent="歷史報名紀錄（"+r.history.length+"筆）";history.append(summary);const ul=document.createElement("ul");for(const h of r.history.slice().sort((a,b)=>String(b.event?.event_date||"").localeCompare(String(a.event?.event_date||"")))){const li=document.createElement("li");li.textContent=(h.event?.event_date||"—")+" "+(h.event?.title||"活動不存在")+" ｜ "+registrationStatusInfo(h.reg.status).text;ul.append(li)}history.append(ul);box.append(history);box.scrollIntoView({block:"nearest"});
+}
 function crmRender(){
  if(!mediaAllowed)return;const q=crmNorm($("crmSearch").value),rating=$("crmRating").value,tag=$("crmTag").value,group=$("crmGroup").value,sort=$("crmSort").value;
  const profile=r=>crmProfiles.get(r.key)||{};crmFiltered=crmRows.filter(r=>[r.name,r.email,r.contact].some(v=>crmNorm(v).includes(q))&&(!rating||String(profile(r).rating||0)===rating)&&(!tag||(profile(r).tags||[]).includes(tag))&&(!group||(profile(r).groups||[]).includes(group)));
  crmFiltered.sort((a,b)=>sort==="rating"?(profile(b).rating||0)-(profile(a).rating||0)||b.valid.size-a.valid.size:sort==="name"?String(a.name).localeCompare(String(b.name),"zh-TW"):b.valid.size-a.valid.size||String(a.name).localeCompare(String(b.name),"zh-TW"));
- const max=Math.max(0,Math.ceil(crmFiltered.length/25)-1);crmPageIndex=Math.min(max,Math.max(0,crmPageIndex));$("crmCount").textContent=crmFiltered.length+" 位參加者／"+new Set(crmFiltered.map(r=>r.email).filter(Boolean)).size+" 個聯絡信箱";$("crmPage").textContent=(crmPageIndex+1)+" / "+(max+1);$("crmPrev").disabled=crmPageIndex===0;$("crmNext").disabled=crmPageIndex>=max;$("crmExport").disabled=!crmFiltered.some(r=>r.email);
- $("crmList").replaceChildren();for(const r of crmFiltered.slice(crmPageIndex*25,crmPageIndex*25+25)){
- const p=profile(r),card=document.createElement("article");card.className="registration-card";const title=document.createElement("h3");title.textContent=r.name+" ｜ "+r.valid.size+" 次歷史有效報名";card.append(title);
- const info=document.createElement("p");info.className="small";info.textContent=r.email+" ｜ 聯絡人："+(r.contact||"—")+(r.uncertain?" ｜ 身分待確認，獨立紀錄":"");card.append(info);
- const stars=document.createElement("div");stars.className="registration-actions";const ratingInput=document.createElement("select");ratingInput.setAttribute("aria-label","星級評等");for(const [v,t] of [["0","未評等"],["1","★"],["2","★★"],["3","★★★"]])ratingInput.add(new Option(t,v));ratingInput.value=String(p.rating||0);stars.append(ratingInput);card.append(stars);
- const fields=[];for(const [label,field] of [["標籤（以逗號分隔）","tags"],["分類（以逗號分隔）","groups"]]){const wrapper=document.createElement("label");wrapper.className="field";wrapper.textContent=label;const input=document.createElement("input");input.value=(p[field]||[]).join(", ");input.maxLength=1000;wrapper.append(input);card.append(wrapper);fields.push(input)}
- const save=document.createElement("button");save.type="button";save.className="btn secondary";save.textContent="儲存評等與分類";const status=document.createElement("span");status.className="small";status.setAttribute("role","status");card.append(save,status);
- save.onclick=async()=>{if(!mediaAllowed||save.disabled)return;const token=crmToken;const clean=v=>[...new Set(v.split(/[,，]/).map(x=>x.trim()).filter(Boolean))];const tags=clean(fields[0].value),groups=clean(fields[1].value);if(tags.length>30||groups.length>30||[...tags,...groups].some(v=>v.length>60)){status.textContent="各最多30項，每項60字";return}save.disabled=true;try{const payload={identity_key:r.key,rating:Number(ratingInput.value)||null,tags,groups};const {error}=await client.from("crm_profiles").upsert(payload,{onConflict:"identity_key"});if(token!==crmToken||!mediaAllowed)return;if(error)throw error;crmProfiles.set(r.key,payload);crmFilters();status.textContent=" 已儲存（重新篩選可更新列表）"}catch{if(token===crmToken)status.textContent=" 儲存失敗"}finally{if(token===crmToken)save.disabled=false}};
- const detail=document.createElement("details");const summary=document.createElement("summary");summary.textContent="歷史報名紀錄";detail.append(summary);const ul=document.createElement("ul");for(const h of r.history.slice().sort((a,b)=>String(b.event?.event_date||"").localeCompare(String(a.event?.event_date||"")))){const li=document.createElement("li");li.textContent=(h.event?.event_date||"—")+" "+(h.event?.title||"活動不存在")+" ｜ "+registrationStatusInfo(h.reg.status).text;ul.append(li)}detail.append(ul);card.append(detail);$("crmList").append(card);
- }if(!crmFiltered.length)$("crmList").textContent="沒有符合條件的參加者。";
+ const pageSize=50,max=Math.max(0,Math.ceil(crmFiltered.length/pageSize)-1);crmPageIndex=Math.min(max,Math.max(0,crmPageIndex));$("crmCount").textContent=crmFiltered.length+" 位參加者／"+new Set(crmFiltered.map(r=>r.email).filter(Boolean)).size+" 個聯絡信箱";$("crmPage").textContent=(crmPageIndex+1)+" / "+(max+1);$("crmPrev").disabled=crmPageIndex===0;$("crmNext").disabled=crmPageIndex>=max;$("crmExport").disabled=!crmFiltered.some(r=>r.email);$("crmNewTag").disabled=!crmDictionaryReady;$("crmNewGroup").disabled=!crmDictionaryReady;
+ const root=$("crmList");root.replaceChildren();if(!crmFiltered.length){root.textContent="沒有符合條件的參加者。";return}
+ const table=document.createElement("table");table.className="crm-table";const head=table.createTHead().insertRow();for(const name of ["姓名","聯絡 Email","次數","星級","標籤／分類","操作"]){const th=document.createElement("th");th.scope="col";th.textContent=name;head.append(th)}const body=table.createTBody();
+ for(const r of crmFiltered.slice(crmPageIndex*pageSize,crmPageIndex*pageSize+pageSize)){const p=profile(r),row=body.insertRow();const cell=(value)=>{const td=row.insertCell();td.textContent=String(value??"");td.title=td.textContent;return td};cell(r.name+(r.uncertain?" ⚠":""));const email=cell(r.email);email.title=r.email+" ｜ 聯絡人："+(r.contact||"—");cell(r.valid.size);const rate=row.insertCell(),select=document.createElement("select");select.setAttribute("aria-label",r.name+" 星級");for(const [v,t] of [["0","未評等"],["1","★"],["2","★★"],["3","★★★"]])select.add(new Option(t,v));select.value=String(p.rating||0);select.onchange=async()=>{const token=crmToken,old=String(crmProfiles.get(r.key)?.rating||0);select.disabled=true;const ok=await crmSaveProfile(r,{rating:Number(select.value)||null});if(token!==crmToken)return;if(ok){crmRender();msg($("crmMessage"),"星級已儲存。","success")}else if(select.isConnected){select.value=old;select.disabled=false}};rate.append(select);cell([...(p.tags||[]),...(p.groups||[]).map(g=>"["+g+"]")].join("、")||"—");const action=row.insertCell(),edit=document.createElement("button");edit.type="button";edit.className="btn secondary";edit.textContent="編輯／歷史";edit.onclick=()=>crmOpenEditor(r);action.append(edit)}root.append(table);
 }
+$("crmNewTag").onclick=async()=>{if(await crmAddChoice("tags"))crmRender()};$("crmNewGroup").onclick=async()=>{if(await crmAddChoice("groups"))crmRender()};
 $("crmReload").onclick=crmLoad;for(const id of ["crmSearch","crmRating","crmTag","crmGroup","crmSort"])$(id).addEventListener(id==="crmSearch"?"input":"change",()=>{crmPageIndex=0;crmRender()});$("crmPrev").onclick=()=>{crmPageIndex--;crmRender()};$("crmNext").onclick=()=>{crmPageIndex++;crmRender()};
 $("crmExport").onclick=()=>{if(!mediaAllowed||crmBusy||!confirm("確認已核對收件者的邀約同意？匯出檔案含私人 Email，請妥善保管。"))return;const safe=v=>'"'+(/^[=+\-@\t\r\n]/.test(v)?"'":"")+v.replace(/"/g,'""')+'"';const emails=[...new Set(crmFiltered.map(r=>r.email).filter(Boolean))];const url=URL.createObjectURL(new Blob(["\ufeffEmail\r\n"+emails.map(safe).join("\r\n")],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="crm-invitation-emails.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-$("registrationList").addEventListener("click",async e=>{const btn=e.target.closest("[data-crm-note-load],[data-crm-note-save]");if(!btn||!mediaAllowed||btn.disabled)return;const card=btn.closest(".registration-card"),id=Number(btn.dataset.crmNoteLoad||btn.dataset.crmNoteSave),input=card.querySelector("[data-crm-note]"),save=card.querySelector("[data-crm-note-save]"),status=card.querySelector("[data-crm-note-status]"),epoch=mediaEpoch;btn.disabled=true;try{if(btn.hasAttribute("data-crm-note-load")){const {data,error}=await client.from("crm_registration_notes").select("note").eq("registration_id",id).maybeSingle();if(epoch!==mediaEpoch||!mediaAllowed||!card.isConnected)return;if(error)throw error;input.value=data?.note||"";input.disabled=false;save.disabled=false;status.textContent="已讀取"}else{const note=input.value.trim();const {error}=note?await client.from("crm_registration_notes").upsert({registration_id:id,note},{onConflict:"registration_id"}):await client.from("crm_registration_notes").delete().eq("registration_id",id);if(epoch!==mediaEpoch||!mediaAllowed||!card.isConnected)return;if(error)throw error;status.textContent="已儲存"}}catch{if(epoch===mediaEpoch&&card.isConnected)status.textContent="操作失敗，請確認 CRM 已部署"}finally{if(epoch===mediaEpoch&&card.isConnected)btn.disabled=false}});
+$("registrationList").addEventListener("click",async e=>{const btn=e.target.closest("[data-crm-note-save]");if(!btn||!mediaAllowed||btn.disabled)return;const card=btn.closest(".registration-card"),id=Number(btn.dataset.crmNoteSave),input=card.querySelector("[data-crm-note]"),status=card.querySelector("[data-crm-note-status]"),epoch=mediaEpoch;btn.disabled=true;try{const note=input.value.trim();const {error}=note?await client.from("crm_registration_notes").upsert({registration_id:id,note},{onConflict:"registration_id"}):await client.from("crm_registration_notes").delete().eq("registration_id",id);if(epoch!==mediaEpoch||!mediaAllowed||!card.isConnected)return;if(error)throw error;const r=currentRegistrations.find(r=>String(r.id)===String(id));if(r)r.crm_private_note=note;status.textContent="已存檔"}catch{if(epoch===mediaEpoch&&card.isConnected)status.textContent="存檔失敗，請重試"}finally{if(epoch===mediaEpoch&&card.isConnected)btn.disabled=false}});
 
 (async()=>{const {data}=await client.auth.getSession();await applySession(data.session)})();
 </script>
