@@ -169,6 +169,46 @@
     @media(max-width:1100px){.workspace-main .event-filter-panel{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-main .summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(max-width:800px){#adminSection .workspace{display:block}.workspace-sidebar{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:12px 16px}.workspace-heading{display:flex;justify-content:space-between;align-items:center;padding:0;gap:8px}#workspaceMenu{display:block;border-radius:8px;padding:6px 12px}.workspace-nav.tabs{display:none;padding-top:12px}.workspace-sidebar.menu-open .workspace-nav.tabs{display:flex}.workspace-main{padding:16px}.workspace-main .card{padding:16px}.workspace-main .form-grid,.workspace-main .event-filter-panel,.workspace-main .summary{grid-template-columns:1fr}body.workspace-active .nav .wrap{width:calc(100% - 24px)}body.workspace-active .nav-inner{flex-wrap:wrap}.nav-actions .small{overflow-wrap:anywhere}}
     @media(max-width:520px){.workspace-main{padding:12px}.workspace-main .card{padding:12px}.workspace-main .toolbar{gap:8px}.workspace-main .actions{grid-template-columns:1fr}}
+
+    /* Compact operational lists; original actions and detail forms remain intact. */
+    #eventsList{gap:16px}
+    #eventsList .event-group{gap:6px}
+    #eventsList .event-group+.event-group{margin-top:12px}
+    #eventsList .event-group .event-group{border:1px solid var(--line);border-radius:10px;background:#fff;gap:0}
+    #eventsList .compact-event{display:grid;grid-template-columns:minmax(190px,1.5fr) minmax(200px,1fr) auto;gap:12px;align-items:center;border:0;border-radius:0;padding:12px 14px;background:#fff}
+    #eventsList .compact-event+.compact-event{border-top:1px solid var(--line)}
+    #eventsList .compact-event:first-child{border-radius:10px 10px 0 0}
+    #eventsList .compact-event:last-child{border-radius:0 0 10px 10px}
+    #eventsList .compact-event:only-child{border-radius:10px}
+    .compact-event-head{min-width:0;gap:5px;display:block}
+    .compact-event-head h3{margin:0 0 4px;overflow-wrap:anywhere}
+    .compact-event-head .status{margin-top:6px}
+    .compact-event-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin:0}
+    .compact-event-meta .meta-box{padding:0;border:0;background:transparent;min-width:0}
+    .compact-event-meta .meta-label{font-size:.75rem}
+    .compact-event-meta .meta-value{font-size:.9rem;overflow-wrap:anywhere}
+    .compact-event-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .event-more{font-size:.85rem}
+    .event-more summary,.registration-detail summary{cursor:pointer;color:#405c48;font-weight:600;padding:8px;min-height:36px}
+    .event-more[open]{flex:1 1 100%;min-width:0}
+    .event-more .actions{margin:4px 0 0;gap:6px;justify-content:flex-end}
+    .event-more summary:focus-visible,.registration-detail summary:focus-visible{outline:2px solid #345744;outline-offset:2px}
+    #registrationList{gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+    #registrationList .compact-registration{border:0;border-radius:0;min-width:0}
+    #registrationList .compact-registration+.compact-registration{border-top:1px solid var(--line)}
+    .compact-registration-head{padding:12px 14px;background:#fff;border:0;align-items:center;gap:12px;flex-wrap:wrap}
+    .compact-registration-head h3{margin:0 0 4px}
+    .registration-quick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .payment-summary{font-size:.8rem;border:1px solid var(--line);border-radius:6px;padding:3px 7px}
+    .payment-summary.unpaid{background:var(--warn-soft);color:var(--warn)}
+    .payment-summary.paid{background:var(--success-soft);color:var(--success)}
+    .payment-summary.refunded{background:#eceae5;color:#6d6a62}
+    .compact-overdue{color:var(--danger);font-weight:700}
+    .registration-detail>summary{padding:6px 14px;background:#f6f7f3;font-size:.85rem;border-top:1px solid #edf0eb}
+    .registration-detail[open]>.registration-body{border-top:1px solid var(--line)}
+    @media(max-width:1200px){#eventsList .compact-event{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.compact-event-actions{grid-column:1/-1;justify-content:flex-start}.event-more .actions{justify-content:flex-start}}
+    @media(max-width:650px){#eventsList .compact-event{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}.compact-event-meta{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.compact-registration-head{align-items:flex-start}.registration-quick{justify-content:flex-start}.event-more .actions{display:flex;flex-wrap:wrap}.event-more .actions .btn{width:auto}}
+    @media(max-width:380px){.compact-event-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -771,28 +811,28 @@ function eventCardHtml(e){
   const linkedRoute=routeCache.find(r=>String(r.id)===String(e.route_id));
 
   return `
-    <article class="event-card">
-      <div class="event-head">
+    <article class="event-card compact-event">
+      <div class="event-head compact-event-head">
         <div><h3>#${e.id}｜${esc(e.title)}</h3><div class="small">${dateText(e.event_date)} ${timeText(e.start_time)}${e.end_time?`–${timeText(e.end_time)}`:""}｜${esc(e.location||"未填地點")}</div><span class="type-chip">${esc(eventTypeText(e.event_type))}</span>${e.route_id?`<div class="small">關聯路線：${esc(linkedRoute?.title||`#${e.route_id}`)}</div>`:""}</div>
         <span class="status ${e.status==="open"?"open":e.status==="archived"?"archived":"closed"}">${e.status==="open"?"開放報名":e.status==="archived"?"已封存":"關閉報名"}</span>
       </div>
-      <div class="event-meta">
+      <div class="event-meta compact-event-meta">
         <div class="meta-box"><div class="meta-label">總名額</div><div class="meta-value">${e.capacity}</div></div>
         <div class="meta-box"><div class="meta-label">已報名</div><div class="meta-value">${registered}</div></div>
         <div class="meta-box"><div class="meta-label">剩餘</div><div class="meta-value">${remaining}</div></div>
         <div class="meta-box"><div class="meta-label">費用</div><div class="meta-value">${Number(e.price)>0?`NT$ ${Number(e.price).toLocaleString("zh-TW")} 起`:"詳見說明"}</div></div>
       </div>
-      <div class="actions">
-        <button class="btn secondary" onclick="editEvent(${e.id})">編輯活動</button>
+<div class="compact-event-actions"><button class="btn secondary" type="button" onclick="editEvent(${e.id})">編輯</button><button class="btn secondary" type="button" onclick="openRegistrations(${e.id})">名單</button><details class="event-more"><summary>更多操作</summary><div class="actions">
+        
         <button class="btn secondary" onclick="duplicateEvent(${e.id})">複製活動</button>
         ${e.route_id==null?`<button class="btn secondary" type="button" onclick="createRouteFromEvent(${e.id})">建立路線草稿</button>`:""}
-        <button class="btn secondary" onclick="openRegistrations(${e.id})">查看名單</button>
+        
         ${e.status==="archived"
           ? `<button class="btn secondary" onclick="unarchiveEvent(${e.id})">解除封存</button>`
           : `<button class="btn ${e.status==="open"?"danger":"secondary"}" onclick="toggleStatus(${e.id},'${e.status}')">${e.status==="open"?"關閉報名":"重新開放"}</button>
              <button class="btn secondary" onclick="archiveEvent(${e.id})">封存活動</button>`}
         <button class="btn danger" type="button" onclick="deleteEvent(${e.id})">永久刪除</button>
-      </div>
+      </div></details></div>
     </article>`;
 }
 
@@ -1059,7 +1099,10 @@ async function loadRegistrations(eventId){
   renderRegistrations();
 }
 
+const expandedRegistrations=new Set();
+let registrationExpandedEvent=null;
 function renderRegistrations(){
+  const eventKey=String(currentEvent?.id??"");if(registrationExpandedEvent!==eventKey){expandedRegistrations.clear();registrationExpandedEvent=eventKey;}
   const valid=currentRegistrations.filter(r=>["confirmed","pending"].includes(r.status));
   const total=valid.reduce((s,r)=>s+Number(r.quantity||0),0);
   const waitlisted=currentRegistrations.filter(r=>r.status==="waitlisted");
@@ -1092,16 +1135,16 @@ function renderRegistrations(){
       ? currentRegistrations.filter(x=>x.status==="waitlisted" && x.id<=r.id).length
       : null;
 
-    return `<article class="registration-card">
-      <div class="registration-head">
+    return `<article class="registration-card compact-registration" data-registration-id="${r.id}">
+      <div class="registration-head compact-registration-head">
         <div>
           <h3>報名 #${r.id}｜${esc(r.name)}</h3>
           <div class="small">建立時間：${dateTimeText(r.created_at)}</div>
           <div class="small">公開報名編號：<span class="public-ref">${esc(r.public_reference||"—")}</span>${r.public_reference?`<button class="copy-btn" type="button" onclick="copyReference('${esc(r.public_reference)}',this)">複製</button>`:""}</div>
         </div>
-        <div><span class="status ${statusClass}">${esc(statusText)}</span>　<span class="small">${r.quantity} 人</span></div>
+        <div class="registration-quick"><span class="status ${statusClass}">${esc(statusText)}</span><span class="small">${r.quantity} 人</span><span class="payment-summary ${paymentStatusClass(r.payment_status)}">${esc(paymentStatusText(r.payment_status||"unpaid"))}</span>${dueInfo?`<span class="small ${dueInfo.className==="overdue"?"compact-overdue":""}">${esc(dueInfo.text)}</span>`:""}${r.status==="waitlisted"?`<span class="small">第 ${waitlistPosition} 組備取</span>`:""}<button class="btn secondary" type="button" onclick="editRegistration(${r.id})">編輯</button></div>
       </div>
-      <div class="registration-body">
+      <details class="registration-detail" data-reg-detail="${r.id}" ${expandedRegistrations.has(String(r.id))?"open":""}><summary>聯絡資料、繳費操作與參加者</summary><div class="registration-body">
         <div class="contact-grid">
           <div><div class="meta-label">聯絡人</div><div>${esc(r.name)}</div></div>
           <div><div class="meta-label">電話</div><div>${esc(r.phone)}</div></div>
@@ -1162,9 +1205,10 @@ function renderRegistrations(){
               : `<button class="btn danger" type="button" onclick="cancelRegistration(${r.id})">取消報名／釋出名額</button>`}
           <button class="btn danger" type="button" onclick="deleteRegistration(${r.id})">永久刪除</button>
         </div>
-      </div>
+      </div></details>
     </article>`;
   }).join("");
+  for(const node of $("registrationList").querySelectorAll("[data-reg-detail]"))node.addEventListener("toggle",()=>{if(node.open)expandedRegistrations.add(node.dataset.regDetail);else expandedRegistrations.delete(node.dataset.regDetail)});
 }
 
 
