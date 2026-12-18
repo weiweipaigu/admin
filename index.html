@@ -720,7 +720,7 @@ function eventCardHtml(e){
           ? `<button class="btn secondary" onclick="unarchiveEvent(${e.id})">解除封存</button>`
           : `<button class="btn ${e.status==="open"?"danger":"secondary"}" onclick="toggleStatus(${e.id},'${e.status}')">${e.status==="open"?"關閉報名":"重新開放"}</button>
              <button class="btn secondary" onclick="archiveEvent(${e.id})">封存活動</button>`}
-        <button class="btn danger" onclick="deleteEvent(${e.id})">永久刪除</button>
+        <button class="btn danger" type="button" onclick="deleteEvent(${e.id})">永久刪除</button>
       </div>
     </article>`;
 }
@@ -922,13 +922,27 @@ window.unarchiveEvent=async id=>{
   if(error){msg($("eventsMessage"),error.message||"解除封存失敗。","error");return}
   await loadEvents();
 };
+const deletingEvents=new Set();
 window.deleteEvent=async id=>{
-  const e=eventsCache.find(x=>x.id===id);
-  if(!confirm(`確定要永久刪除活動 #${id}「${e?.title||""}」嗎？\n只有完全沒有報名資料的活動才能刪除，且無法復原。`))return;
-  const {error}=await client.rpc("admin_delete_event",{p_event_id:id});
-  if(error){msg($("eventsMessage"),error.message||"刪除失敗。","error");return}
-  msg($("eventsMessage"),`活動 #${id} 已永久刪除。`,"success");
-  await loadEvents();
+  if(deletingEvents.has(id))return;
+  const e=eventsCache.find(x=>String(x.id)===String(id));
+  if(!confirm("確定要永久刪除活動 #"+id+"「"+(e?.title||"")+"」嗎？\n只有完全沒有報名資料的活動才能刪除，且無法復原。"))return;
+  deletingEvents.add(id);
+  const message=$("eventsMessage");
+  clearMsg(message);
+  const fail=text=>{msg(message,text,"error");window.alert(text)};
+  try{
+    const {error}=await client.rpc("admin_delete_event",{p_event_id:id});
+    if(error){
+      const detail=error.message||"刪除失敗。";
+      fail(detail.includes("報名資料")?detail+"\n若為測試活動，請先至報名管理確認並刪除測試報名，再重新刪除活動。正式報名請保留並使用封存。":detail);
+      return;
+    }
+    msg(message,"活動 #"+id+" 已永久刪除。","success");
+    try{await loadEvents()}catch{window.alert("活動已刪除，但清單重新讀取失敗，請重新整理網頁確認。")}
+  }catch(err){
+    fail("無法確認刪除結果："+(err?.message||String(err))+"。請先重新整理確認活動是否仍存在。");
+  }finally{deletingEvents.delete(id)}
 };
 
 window.openRegistrations=async id=>{
