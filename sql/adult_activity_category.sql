@@ -16,6 +16,7 @@ declare
   expr text;
   normalized text;
   recognized integer;
+  explicit_null boolean;
   labels text[];
 begin
   foreach tbl in array array['events','routes'] loop
@@ -47,6 +48,11 @@ begin
       -- Only rewrite an ordinary category allow-list; refuse unrelated rules.
       normalized:=regexp_replace(expr,'::(text|character varying)(\[\])?','','g');
       normalized:=regexp_replace(normalized,'[[:space:]()]','','g');
+      -- The events table explicitly permits NULL before its category allow-list.
+      explicit_null := left(normalized,length('event_typeISNULLOR'))='event_typeISNULLOR';
+      if explicit_null then
+        normalized := substr(normalized,length('event_typeISNULLOR')+1);
+      end if;
       if normalized !~ '^event_type=ANYARRAY\[''(family_day|night|special|adult)''(,''(family_day|night|special|adult)'')*\]$'
          or position('family_day' in normalized)=0 or position('night' in normalized)=0 or position('special' in normalized)=0 then
         raise exception 'Inspect unfamiliar category constraint %.%: %',tbl,c.conname,expr;
@@ -54,7 +60,7 @@ begin
       recognized:=recognized+1;
       if position('''adult''' in normalized)=0 then
         execute format('alter table %s drop constraint %I',rel,c.conname);
-        execute format('alter table %s add constraint %I check (event_type::text in (%L,%L,%L,%L))%s',rel,c.conname,'family_day','night','special','adult',case when c.convalidated then '' else ' not valid' end);
+        execute format('alter table %s add constraint %I check (%sevent_type::text in (%L,%L,%L,%L))%s',rel,c.conname,case when explicit_null then 'event_type IS NULL OR ' else '' end,'family_day','night','special','adult',case when c.convalidated then '' else ' not valid' end);
       end if;
     end loop;
     raise notice '%: % category check(s) inspected; type %',tbl,recognized,coltype::regtype;
