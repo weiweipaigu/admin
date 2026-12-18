@@ -527,7 +527,7 @@ Deno.serve(async (req) => {
     const sendData = await sendResponse.json();
 
     if (!sendResponse.ok || !sendData?.id) {
-      throw new Error(`Resend send failed: ${JSON.stringify(sendData)}`);
+      throw new Error(`Resend send failed (${sendResponse.status})`);
     }
 
     await admin.from("email_logs").insert({
@@ -543,15 +543,12 @@ Deno.serve(async (req) => {
       ok: true,
       provider: "resend",
       registration_id: registrationId,
-      recipient: registration.email,
       message_id: sendData.id ?? null,
       manual: isManual,
       registration_status: registration.status,
     });
   } catch (error) {
-    const message = error instanceof Error
-      ? error.message
-      : String(error);
+    const message = "確認信寄送失敗，請檢查寄信服務狀態。";
 
     await admin.from("email_logs").insert({
       registration_id: registrationId,
