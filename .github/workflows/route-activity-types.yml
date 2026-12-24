@@ -1,0 +1,17 @@
+name: Route activity types checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/route-activity-types.test.mjs
+      - run: node tests/route-activity-types-browser.mjs
