@@ -13,6 +13,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/route-activity-types.test.mjs
+      - run: node --test tests/route-activity-types.test.mjs tests/route-template-intro.test.mjs
       - run: node tests/route-activity-types-browser.mjs
       - run: node tests/crm-advanced-browser.mjs

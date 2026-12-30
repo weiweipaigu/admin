@@ -5,7 +5,7 @@ import {readFile,mkdtemp,rm} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 const rows=[
- {id:8,title:'QA 公園',event_type:'family_day',additional_event_types:[],route_group_key:'route-8',is_published:true,region:'測試',location:'公園入口',suitable_months:[1,2,3],min_age:3,max_age:13,default_price:600,default_capacity:10,default_start_time:'10:00:00',default_end_time:'12:00:00',duration_minutes:120},
+ {id:8,title:'QA 公園',event_type:'family_day',additional_event_types:[],route_group_key:'route-8',is_published:true,region:'測試',location:'公園入口',suitable_months:[1,2,3],min_age:3,max_age:13,default_price:600,default_capacity:10,default_start_time:'10:00:00',default_end_time:'12:00:00',duration_minutes:120,description:'QA 原詳細介紹',default_event_description:'※原收費須知\n\n簡介：QA 舊簡介\n\n※原退款規則'},
  {id:27,title:'QA 公園夜觀',event_type:'night',additional_event_types:[],route_group_key:'route-8',is_published:false,region:'測試',location:'夜觀入口',suitable_months:[1,2,3],default_price:500,default_capacity:9},
  {id:9,title:'QA 溪谷',event_type:'family_day',additional_event_types:[],route_group_key:null,is_published:false,region:'測試',location:'溪谷入口',suitable_months:[1,2,3],default_price:600,default_capacity:10}
 ];
@@ -34,14 +34,22 @@ try{
  await wait("document.querySelectorAll('#routesList article').length===3");
  await ev("document.querySelector('#routesList button[onclick=\"editRoute(8)\"]').click()");
  assert.ok(await ev("document.querySelector('[name=routeSuitableType][value=family_day]').checked&&document.querySelector('[name=routeSuitableType][value=family_day]').disabled&&document.querySelector('#route_group_key').value==='route-8'"));
+ assert.equal(await ev("document.querySelector('#route_default_event_description').value"),'※原收費須知\n\n簡介：QA 原詳細介紹\n\n※原退款規則');
+ await ev("document.querySelector('#route_description').value='QA 更新詳細介紹';document.querySelector('#route_description').dispatchEvent(new Event('input'))");
+ assert.equal(await ev("document.querySelector('#route_default_event_description').value"),'※原收費須知\n\n簡介：QA 更新詳細介紹\n\n※原退款規則');
  await ev("document.querySelector('[name=routeSuitableType][value=adult]').click();document.querySelector('#saveRouteBtn').click()");
  await wait("window.qaWrites.length===1&&!document.querySelector('#saveRouteBtn').disabled");
  assert.deepEqual(await ev("window.qaWrites[0].payload.additional_event_types"),['adult']);
  assert.equal(await ev("window.qaWrites[0].payload.is_published"),true);
  assert.equal(await ev("window.qaWrites[0].payload.default_price"),600);
+ assert.equal(await ev("window.qaWrites[0].payload.default_event_description"),'※原收費須知\n\n簡介：QA 更新詳細介紹\n\n※原退款規則');
  assert.equal(await ev("window.qaWrites[0].payload.route_group_key"),'route-8');
  await ev("document.querySelector('#cancelRouteBtn').click();document.querySelector('#routeTypeFilter').value='adult';document.querySelector('#routeTypeFilter').dispatchEvent(new Event('change'))");
  assert.equal(await ev("document.querySelectorAll('#routesList article').length"),1);
+ await ev("document.querySelector('#routeCreateKind-8').value='family_day';document.querySelector('#routesList button[onclick=\"createEventFromRoute(8)\"]').click()");
+ assert.equal(await ev("document.querySelector('#description').value"),'※原收費須知\n\n簡介：QA 更新詳細介紹\n\n※原退款規則');
+ await ev("document.querySelector('[data-tab=routes]').click()");
+ await wait("document.querySelector('#routeCreateKind-8')");
  await ev("document.querySelector('#routeCreateKind-8').value='adult';document.querySelector('#routesList button[onclick=\"createEventFromRoute(8)\"]').click()");
  assert.ok(await ev("document.querySelector('#eventType').value==='adult'&&document.querySelector('#price').value==='0'&&document.querySelector('#description').value===''&&document.querySelector('#status').value==='closed'&&window.qaWrites.length===1"));
  await ev("document.querySelector('[data-tab=routes]').click()");
